@@ -22,7 +22,7 @@ const ARCHE = `<svg class="arche" viewBox="0 0 400 180" role="img" aria-label="A
 const ECG = '<svg class="ecg" viewBox="0 0 600 60" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path pathLength="1" d="M0 38H60q7-9 14 0h12l4 5 7-37 8 47 5-15h14q10-14 21 0h45q7-9 14 0h12l4 5 7-37 8 47 5-15h14q10-14 21 0h45q7-9 14 0h12l4 5 7-37 8 47 5-15h14q10-14 21 0H600"/></svg>'; // P, QRS, T
 /* Adresse du tableau de bord quand l'outil fait partie de la plateforme ; vide quand il est seul. */
 /* Lecture : '' fait défiler, 'page' montre une page à la fois. */
-const CHOIX_AFFICHAGE = false; // prêt et testé, mais remis à plus tard : true montre le choix dans les Paramètres et les outils
+const CHOIX_AFFICHAGE = true; // montre le choix dans les Paramètres et les outils
 const CLE_A = 'mst-affichage', affichage = v => { if (!CHOIX_AFFICHAGE) return ''; try { if (v !== undefined) { if (v) localStorage.setItem(CLE_A, v); else localStorage.removeItem(CLE_A); } return localStorage.getItem(CLE_A) === 'page' ? 'page' : ''; } catch { return ''; } };
 const tableau = document.querySelector('meta[name=mst-tableau]')?.content || '';
 return {affichage, CHOIX_AFFICHAGE, outil, teinte, theme, lireTheme, sombre, takbir, ARCHE, ECG, sigle, marque, tableau};

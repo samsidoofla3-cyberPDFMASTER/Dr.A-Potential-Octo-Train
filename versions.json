@@ -1,10 +1,10 @@
 {
  "acces": {
-  "v": 1,
+  "v": 2,
   "fichiers": {
-   "acces.html": "c48a8775c33b29820e7009c4936d744614281e02b104f239588eac0631aa69b6",
-   "acces.js": "7d161a35b6182e95545a3439a6e5e2075ff5dbd58f8956b58fa5aba87f508462",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "acces.html": "d31e23748d78f0e2582643678c27767df227445731105426146ac2585e34f267",
+   "acces.js": "e852a7d3bc8864528313ba0eaacc79f3de55318c3e2c41f940a401ccef276b99",
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  },
  "bibliotheques": {
@@ -19,133 +19,134 @@
   }
  },
  "socle-1": {
-  "v": 16,
+  "v": 17,
   "fichiers": {
-   "socle-1.js": "4699dbae6c96c114f905ed2841a3b9fc59f03734601d8559f52e9fa6269e707e",
-   "socle-1.css": "bf6a070d03e342dadbe629a37648cb27a1f19b88a1b375ef1f1d33e7cdb563da"
+   "socle-1.js": "5d3fa15e52ff4a13be7bb6a83ea0ad04e84796e9ae32804d4e48ca58331846e8",
+   "socle-1.css": "c9fa41521b6585cb51030f8fbf355613082ca3855edbd7229a7aeabea2cbab09"
   }
  },
  "passerelle-ia": {
-  "v": 9,
+  "v": 10,
   "fichiers": {
-   "passerelle-ia-1.js": "eee8f3e7fe1483e27534f735a35b9715f056c01fe975cb43d3297193dcb95bfc"
+   "passerelle-ia-1.js": "26d11e98897b5d43a34ec0b3da035712ff7a5c2195ba631fad9f99ccbd67c8f4"
   }
  },
  "tableau": {
-  "v": 8,
+  "v": 9,
   "fichiers": {
-   "index.html": "fb260ba1d64ebf663ef34622c01338129ef07d9b3aa62c9a860597a2d3786e4f",
+   "index.html": "b25fc6c5c6fb22a0ea76501cfbf9cb8cf432e2eb28abc609b9b05a70a61b4e9a",
+   "vitrine.js": "19fa5221ef86b1b62dca7d5bead2ddc5428c614a83155d052bf84f6e9a3d05f6",
    "tableau.js": "dec0a736590bc2b541df4e9e33950dfeddda2b7e8f5733f91081508e0c3aab31",
-   "tableau.css": "aad4c14da0a4ae3e671ccba80bfb66fe8cf8772c4f94576d3a1c69c6fde3a5d5",
-   "manifest.webmanifest": "97cc4a75068a4b790623ac8e7d9148be896dffaf43784d75322d1fe04b8ce4f7",
+   "tableau.css": "2fcf21c313fe6a110a8d16c1e7ff08291d71e7b930f593bc17cffdccc10f5249",
+   "manifest.webmanifest": "5326308bed5ec80471b6a9458254e0eba65a2014ad68ac41ace06d3e7aca3e3e",
    "sigle-192.png": "46b17af3977794ec6e2ea3fec95e73c3563ed5ad91591665a1377101801a89da",
    "sigle-512.png": "82f00b0476647ff7676604a26e7ed82456b22b8689f26a7398ae07926d08059a",
    "sigle-masque-512.png": "2b8632b2f9b13a8d118de2f5119c44177f64cf6e6c84d64ae06ffd81bddf10f7",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  },
  "pdf-master": {
-  "v": 31,
+  "v": 33,
   "fichiers": {
-   "pdf-master.html": "33eac3cc27d69a1c1f8acadc144f81b7ba66a418644035085072866c5903dd01",
-   "pdf-master.js": "6cc53c892cea4f8a94139a1231a7cd117924c24fe17957ea3ea34105ce8f3223",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "pdf-master.html": "80df48a98bfcf5310c7ba7419b3ad807ee2b8b682e02f98fb6ca802dd36943cd",
+   "pdf-master.js": "9ef6cf86bb32bc314e9cacb103aecf5510da0bcc15c657b49cdec55e0f4770ac",
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  },
  "qcm-master": {
-  "v": 18,
+  "v": 20,
   "fichiers": {
-   "qcm-master.html": "adfb8edfae408d58f454da6619b2e72d8f204cc6f17f4b655d98f5c5291f445b",
-   "qcm-master.js": "98f554b80a7ced378ad2c24b6fa0389b4116bc22b52cfcf16e6a0f7b5e59c3cc",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "qcm-master.html": "563b529f2b21d411ef3cd7bbb1234462be271d4809265c61309d5cccef4a04a5",
+   "qcm-master.js": "48aa1b829a43cf707080c10acd883b12e26cd2097505363c7047041342119179",
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  },
  "flashcards": {
-  "v": 17,
+  "v": 19,
   "fichiers": {
-   "flashcards.html": "38d9dbd1ce97274f712e9ac00ef427d85393c08f581e1af41949f200abfe9767",
-   "flashcards.js": "3b580c002c774950c535e2eb86814dce313668d248257400cdc718de66bece47",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "flashcards.html": "1588a1047b52ece4aa45a40fde157514e7797716a8c16dc7f0270103e9de96f1",
+   "flashcards.js": "f1def1d813506ff1643f7c34b2c2ab5a2ea26b718906ff7da00176d13053a5c0",
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  },
  "format": {
-  "v": 18,
+  "v": 20,
   "fichiers": {
-   "format.html": "1c308ff89e952c434630f8161a71762339dd8f6d458291efa4bfd6ca4092751c",
-   "format.js": "e5ebe160aa7ce3683e9cda6e12ba03c320c26055374a1bcf644dd07bc9a8492b",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "format.html": "26b6357d69098600372b3333d13f7e6012878cd0256e1a6272dff57430ac3afd",
+   "format.js": "b4d9ed46289df3a1fc41747ba2003fbf441fa59385e103bf0ecb5b4953624c7d",
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  },
  "revision-planner": {
-  "v": 16,
+  "v": 18,
   "fichiers": {
-   "revision-planner.html": "6d80c4279de8f9d716bc33fc5707ce1f2b628f61b6712c0a28ac34a911645901",
-   "revision-planner.js": "8e9e23b9284e7f81b4249e3ba3e147494969a0a2b018a1758c6f8a5ceea58a15",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "revision-planner.html": "1c980af7b7eacb7d87a0875e1d27373008abb829e200d71dc279161787783962",
+   "revision-planner.js": "802e255babdd1c73f5e2d49f7d76c30d1dddba06ad6dd010994317d2f94e0036",
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  },
  "progress-tracker": {
-  "v": 13,
+  "v": 15,
   "fichiers": {
-   "progress-tracker.html": "b00ee2ab8c3e06169afe08fbb36bf7c6271e2684f89ff1f73690b7cb77732429",
-   "progress-tracker.js": "daa7ba62a917cf1558edd03adcac92d832ca4b617104844a73983cfb64d0bf08",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "progress-tracker.html": "d80a943623819bd1f5cf84492cbee38e50040d92207720caeffdfa0fcb78f68c",
+   "progress-tracker.js": "c30391ea35962d13add3dae385c70537882ef208d08604fc99ea6449374bc3a2",
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  },
  "clinical-cases": {
-  "v": 15,
+  "v": 17,
   "fichiers": {
-   "clinical-cases.html": "127f958815ecadb57e4c58111c53262e6d6f7ecaeb9c2543d3b027425292c678",
-   "clinical-cases.js": "8ae2b3aa2cc7541793c13ff84596b5d2767113b94def2db20e4e225107fc8f7c",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "clinical-cases.html": "e539729254f77356e256d85808f0812f58537bb8f7d4ad462b9e9ddde30f4660",
+   "clinical-cases.js": "18ede3f494d9de3dba6aa251a5ce9f9d1050dd853317bc63ebb796ff28a8ee0b",
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  },
  "mind-maps": {
-  "v": 12,
+  "v": 14,
   "fichiers": {
-   "mind-maps.html": "71765728aa7769665fa4ba4c5b77288e81df1a9e56e121081a75ede0ee964e6b",
-   "mind-maps.js": "983b80ffc19eab344d9fcf121c2892d591dc493bf9a31e1aac33a0a907d10eec",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "mind-maps.html": "7674a5f36b392c05b6e12c9cd4bcefe2f796e6a9588bb01983e62878a8466916",
+   "mind-maps.js": "55f656b282ea434b48c336e7bfd2187ece15feb76365382d23ee9e62b1110886",
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  },
  "audio-master": {
-  "v": 14,
+  "v": 16,
   "fichiers": {
-   "audio-master.html": "190e3c2475d4c278faefcaef426a744065e895a2d63f63b11a876835cb6f1953",
-   "audio-master.js": "5fb7969a83a256a15752081c5145ad8a22d1ecdf2015986e9606428a3e988a73",
+   "audio-master.html": "2dec07c813a7e1b8f80cb7de826941aa784817a7a58344d0e23f9b262ac99163",
+   "audio-master.js": "3df7378567d36bd3595805f016c0ea7895f9ccbb2dd2a3b712e4148d1320d4d6",
    "lib-mp3.js": "f5fddf8c0f113a7d79eaef8338b5aca9f78cef629161a2d60d8f59cd856cf397",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  },
  "video-master": {
-  "v": 11,
+  "v": 13,
   "fichiers": {
-   "video-master.html": "d5a9a6d3ab56cd2c4e26392cc0cf77aa5ace61b06e03b8f5bdb0b1e4fd24448b",
-   "video-master.js": "c4c131c3f30282daf13b79bc2f2a4ccb9e4b1b60503fa5d4f5f88acc91a33e50",
+   "video-master.html": "95bac9b8f7ba8a3124f11981dad2a62d47c816c2a431f5b2c8c65b5886b7c860",
+   "video-master.js": "7fdf0afc7c57f3206cabecbe1f92538950e1b4b27f9927a08d461272a4d3f384",
    "lib-mp3.js": "f5fddf8c0f113a7d79eaef8338b5aca9f78cef629161a2d60d8f59cd856cf397",
    "lib-video.js": "d7b249198db868298835f02d733d4290a9b2c1742779764bc2300bd194f29de7",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  },
  "med-study-meet": {
-  "v": 12,
+  "v": 13,
   "fichiers": {
-   "med-study-meet.html": "45d82ab943089be2baf53ee85a2bc7470c51744f2be7e54193c7222d83e61654",
+   "med-study-meet.html": "0876a8b8b2711ce6e71dfc5ac17d0a2af25664b086ff1c06818048acb7c6a6a6",
    "med-study-meet.js": "1abc0c7146c3f8c8cf4b90cf46cfae3a64dd7e3752efab2ca226fb74dcd530d2",
    "med-study-meet.css": "68cfd900dea15ac1b3fefb022db3356d6187fca026226fdd5c26ff921565c848",
    "lib-firebase-meet.js": "9346d770a03d44e61f64518b7dfe377393845c8e7a498f16129d20bc46387681",
    "lib-generation.js": "cd1cba8251aa68688b510d85705807c586c31aec95176a6a5d6b6f2cf45f8a5f",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  },
  "espace-social": {
-  "v": 3,
+  "v": 4,
   "fichiers": {
-   "espace-social.html": "14ff7c2207f94dc012b1033d96332ca676ba1a4c6cb3644c96e14c5bcf80e8cf",
+   "espace-social.html": "bff6c53203af650eb1f155f10d13439a8853fa8b097d86cf8731bbe41230667b",
    "espace-social.js": "0b2a452eefb4dab0900c15fd4a2f883cc71c5a599344b70fa523c1ef9b6ef792",
    "espace-social.css": "4ef2a745a2be0227fa777cf50866046ac8224af605e986b3e4d899365215d809",
    "lib-generation.js": "cd1cba8251aa68688b510d85705807c586c31aec95176a6a5d6b6f2cf45f8a5f",
-   "ouvrir.js": "e341be05e192b112abd1830db93fca41891c168b9c8285bd1be7e072452aac1d"
+   "ouvrir.js": "0d1da8996ccfc1c58980161d575adb127aa9982a1105dd4e40d10471cff0238a"
   }
  }
 }

@@ -1,6 +1,6 @@
 {
   "id": "./", "name": "Dr.A Realm Mastery", "short_name": "Dr.A", "lang": "fr",
-  "description": "Des outils de révision médicale réunis : lire un cours et en tirer une fiche, des QCM et des cartes, sur l'appareil.",
+  "description": "Outils de révision pour les étudiants en médecine : fiches, QCM corrigés, cas cliniques, cartes, planning, audio et vidéo.",
   "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#0b1735", "theme_color": "#0b1735",
   "categories": ["education", "medical"],
   "icons": [

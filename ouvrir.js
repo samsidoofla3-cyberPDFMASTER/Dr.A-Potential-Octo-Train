@@ -5,6 +5,9 @@
 const JOUR = 864e5, ici = document.currentScript, code = ici.dataset.code;
 const lire = (o, k) => { try { return JSON.parse(o.getItem(k)); } catch { return null; } }, p = lire(localStorage, 'mst-acces'), age = Date.now() - (p?.vu || 0);
 const demander = () => location.replace('acces.html#' + encodeURIComponent((location.pathname.split('/').pop() || './') + location.hash));
+/* Accueil sans laissez-passer : la présentation publique reste affichée. L'application installée, elle, va droit à la connexion. */
+const ancre = location.hash.slice(1);
+if (!p?.uid && document.querySelector('[data-vitrine]') && (ancre ? document.getElementById(ancre) : !matchMedia('(display-mode: standalone)').matches)) return;
 if (!p?.uid || age > 30 * JOUR || age < -JOUR) return demander();
 if (age > JOUR && navigator.onLine && Date.now() - (lire(sessionStorage, 'mst-acces-essai') || 0) > 36e5) return demander();
 const cle = id => new Promise((ok, ko) => { const r = indexedDB.open('mst-acces', 1); r.onupgradeneeded = () => r.result.createObjectStore('cles'); r.onerror = () => ko(r.error); r.onsuccess = () => { const b = r.result, q = b.transaction('cles').objectStore('cles').get(id); q.onsuccess = () => { b.close(); ok(q.result); }; q.onerror = () => { b.close(); ko(q.error); }; }; });

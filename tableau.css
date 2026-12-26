@@ -12,3 +12,10 @@ a.btn{text-decoration:none}
 .regle{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.regle .seg button{padding-inline:12px}
 a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(min-width:1000px){nav>.marque{margin-top:4px}nav>.marque.drA svg{width:58px;height:58px}}
+/* Présentation publique de l'accueil */
+.membre [data-vitrine]{visibility:hidden}
+.appel{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.hero .appel .btn{border-color:#fff;color:#fff}.hero .appel .p{background:#fff;color:#0a4a42}
+.etapes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:10px}.chapo{margin-top:6px}
+[data-vitrine] .regle{margin-top:14px}[data-vitrine] .regle .livre{margin:0}[data-vitrine] .livre p{margin-top:6px}
+.venir h3{font-size:17px;margin-bottom:2px}.faq{max-width:46em}.faq h3{margin-top:22px;font-size:18px}.faq p{margin-top:4px}.venir p{margin:0}
+@media(min-width:1000px){[data-vitrine] .regle{grid-template-columns:repeat(3,1fr)}}

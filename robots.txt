@@ -1,0 +1,6 @@
+# Tout est autorisé, y compris les fichiers JavaScript et CSS.
+# Google ne lit ce fichier qu'à la racine du domaine : https://samsidoofla3-cyberpdfmaster.github.io/robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://samsidoofla3-cyberpdfmaster.github.io/Dr.A-Potential-Octo-Train/sitemap.xml
