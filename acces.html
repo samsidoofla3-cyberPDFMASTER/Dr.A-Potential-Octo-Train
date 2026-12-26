@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, follow">
 <!-- Connexions permises : la connexion au compte et la base Firebase, rien d'autre. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.workers.dev; frame-src https://*.firebaseapp.com https://*.web.app; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.workers.dev; frame-src https://*.firebaseapp.com https://*.web.app; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0a4a42">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="sigle-192.png">
@@ -19,6 +19,7 @@
 </head>
 <body>
 <div id="tete"></div>
+<div class="in" id="pres" hidden><section class="pres" data-pres><button data-film aria-label="Regarder la présentation, 31 secondes, sans son"><img src="presentation.jpg" alt="" width="800" height="450"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><div><h2>Découvrir en 31 secondes</h2><p class="mut sm">De vrais écrans de l'application, avec des cours d'exemple. Vidéo sans son, 2 Mo.</p></div></section></div>
 <main id="page" tabindex="-1"><noscript>Activez JavaScript pour demander l'accès.</noscript></main>
 <p class="signe">#Dr.A realm</p>
 <nav id="nav" aria-label="Navigation"></nav>

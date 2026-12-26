@@ -25,6 +25,8 @@ const ECG = '<svg class="ecg" viewBox="0 0 600 60" preserveAspectRatio="xMaxYMid
 const CHOIX_AFFICHAGE = true; // montre le choix dans les Paramètres et les outils
 const CLE_A = 'mst-affichage', affichage = v => { if (!CHOIX_AFFICHAGE) return ''; try { if (v !== undefined) { if (v) localStorage.setItem(CLE_A, v); else localStorage.removeItem(CLE_A); } return localStorage.getItem(CLE_A) === 'page' ? 'page' : ''; } catch { return ''; } };
 const tableau = document.querySelector('meta[name=mst-tableau]')?.content || '';
+/* Vidéo de présentation : elle n'est téléchargée qu'au toucher, et s'agrandit à la place de la miniature. */
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-film]'); if (!b) return; const v = document.createElement('video'); Object.assign(v, {src: 'presentation.mp4', poster: 'presentation.jpg', controls: true, playsInline: true, muted: true, autoplay: true}); v.setAttribute('aria-label', 'Présentation de Dr.A Realm Mastery'); v.onerror = () => { const p = v.parentNode.querySelector('p'); if (p) p.textContent = 'La vidéo demande Internet. Réessayez plus tard.'; v.replaceWith(b); b.parentNode.classList.remove('lue'); }; b.parentNode.classList.add('lue'); b.replaceWith(v); v.focus(); });
 return {affichage, CHOIX_AFFICHAGE, outil, teinte, theme, lireTheme, sombre, takbir, ARCHE, ECG, sigle, marque, tableau};
 })();
 
@@ -216,6 +218,7 @@ Stockage.choisir(Comptes.id);
 
 /* MED STUDY TOOLS · outils.js : la liste des outils. Pour ouvrir un outil terminé, lui donner sa « page ». */
 window.OUTILS = [
+  {id: 'catalogue', nom: 'CATALOGUE', page: 'catalogue.html', role: 'Choisir un cours de Dr.A, avec sa vidéo, sa fiche et ses QCM, et l\'ajouter aux vôtres.', ico: 'M12 6C9.500 4 6 4 3 5v14c3-1 6.500-1 9 1 2.500-2 6-2 9-1V5c-3-1-6.500-1-9 1zM12 6v14'},
   {id: 'pdf-master', nom: 'PDF MASTER', page: 'pdf-master.html', role: 'Importer un cours, le lire, chercher dedans, l\'annoter et relire sa fiche.', ico: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5'},
   {id: 'qcm', nom: 'QCM MASTER', page: 'qcm-master.html', role: 'Répondre à des séries de QCM tirées de vos cours, avec leur correction.', ico: 'M4 5h4v4H4zM4 15h4v4H4zM12 7h8M12 17h8'},
   {id: 'cartes', nom: 'FLASHCARDS', page: 'flashcards.html', role: 'Mémoriser avec des cartes à retourner et la révision espacée.', ico: 'M3 8h14v12H3zM7 8V4h14v12h-4'},
