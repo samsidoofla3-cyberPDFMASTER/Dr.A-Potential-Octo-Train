@@ -3,6 +3,8 @@
    Le laissez-passer vaut 30 jours hors connexion ; avec Internet, il est revu une fois par jour. */
 (() => {
 const JOUR = 864e5, ici = document.currentScript, code = ici.dataset.code;
+/* Lien d'invitation bloqué (med-study-meet-reglages.js) : rien ne s'ouvre, ni l'outil ni la demande d'accès. */
+if (window.lienFerme?.(location.hash)) { addEventListener('hashchange', () => location.reload()); document.querySelector('main').innerHTML = '<section class="note"><h1>Ce lien n\'est plus valable</h1><p>La personne qui vous l\'a envoyé l\'a fermé. Demandez-lui une nouvelle invitation.</p></section>'; return; }
 const lire = (o, k) => { try { return JSON.parse(o.getItem(k)); } catch { return null; } }, p = lire(localStorage, 'mst-acces'), age = Date.now() - (p?.vu || 0);
 const demander = () => location.replace('acces.html#' + encodeURIComponent((location.pathname.split('/').pop() || './') + location.hash));
 /* Accueil sans laissez-passer : la présentation publique reste affichée. L'application installée, elle, va droit à la connexion. */

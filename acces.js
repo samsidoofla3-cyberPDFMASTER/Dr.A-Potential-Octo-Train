@@ -111,5 +111,5 @@ async function lancer() {
     if (p?.uid && Date.now() - p.vu < 2592e6 && !gerer()) { sessionStorage.setItem('mst-acces-essai', Date.now()); return location.replace(cible() || './'); } // le réseau a manqué : le laissez-passer sert encore
     etat = 'coupe'; dessiner(); }
 }
-lancer(); Maj.demarrer(info);
+if (window.lienFerme?.(cible())) location.replace(cible()); else { lancer(); Maj.demarrer(info); } // un lien bloqué ne mène plus à la demande d'accès
 })();
