@@ -262,3 +262,4 @@ nav a{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:600;line-he
 :root[data-outil] .grille .livre{background-image:none;position:relative}
 :root[data-outil] .grille .livre::after,.grand[data-spectre]::after{content:"";position:absolute;top:0;right:0;width:104px;height:104px;border-radius:0 12px 0 0;pointer-events:none;background:var(--act);opacity:.3;-webkit-mask:var(--motif) 26px -46px/124px no-repeat;mask:var(--motif) 26px -46px/124px no-repeat}
 @media print{:root[data-outil] body::before{display:none}}
+.vf{color:var(--act)}
