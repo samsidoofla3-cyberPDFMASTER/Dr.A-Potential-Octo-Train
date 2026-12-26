@@ -1,0 +1,14 @@
+/* Tableau de bord : le reste vient de socle-1.css */
+a.btn{text-decoration:none}
+.afaire{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}.afaire li{margin:0}
+.afaire a{display:grid;gap:2px;padding:13px 15px;border-radius:12px;background:var(--soft);text-decoration:none;min-height:44px}.afaire b{color:var(--act);font-size:17px}.afaire span{overflow-wrap:anywhere}.afaire+p{margin-top:12px}
+.grand{position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px 18px;align-items:center;margin-top:14px;padding:22px 20px;border-radius:16px;background:var(--feuille);border:1px solid var(--act);text-decoration:none}
+.grand svg{width:52px;height:52px;padding:12px;border-radius:14px;background:var(--act);color:var(--sur)}.grand b{display:block;font:800 23px/1.15 Gabarito,sans-serif;margin-bottom:4px}.grand small{display:block;color:var(--mut);font-size:14px;margin-top:6px}.grand i{grid-column:1/-1;font-style:normal}
+.outilsprets{display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}.outilsprets .grand{margin:0;align-content:center}
+.venir,.grand svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.venir{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.venir li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;margin:0;border-top:1px solid var(--rule)}.venir a{display:contents}
+.venir svg{width:26px;height:26px;flex:none;color:var(--act);margin-top:1px}.venir span{stroke:none}.venir b{display:block;font:700 17px/1.25 Gabarito,sans-serif;margin-bottom:2px}.venir small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.regle{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.regle .seg button{padding-inline:12px}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(min-width:1000px){nav>.marque{margin-top:4px}nav>.marque.drA svg{width:58px;height:58px}}
