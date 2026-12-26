@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iSPFYFhcSJ8AayS13zB9j1R5mO9QZpScIMNNZQ9MXwA='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Google Drive · Dr.A Realm Mastery</title>
+<style>:root{color-scheme:light dark}body{font:18px/1.5 system-ui,sans-serif;max-width:26em;margin:18vh auto;padding:0 20px;text-align:center}</style>
+</head>
+<body>
+<p id="x" role="status">Retour de Google…</p>
+<script>/* Transmet la réponse de Google à l'application ouverte, puis l'efface de l'adresse. */
+(() => {
+  const r = Object.fromEntries(new URLSearchParams(location.hash.slice(1))); history.replaceState(null, '', location.pathname);
+  const c = new BroadcastChannel('mst-drive'); c.postMessage(r); setTimeout(() => { c.close(); close(); }, 300);
+  document.getElementById('x').textContent = r.access_token ? 'Google Drive est connecté. Vous pouvez fermer cette page et revenir à l\'application.' : 'Google Drive n\'a pas été connecté. Fermez cette page, puis réessayez dans l\'application.';
+})();
+</script>
+</body>
+</html>
