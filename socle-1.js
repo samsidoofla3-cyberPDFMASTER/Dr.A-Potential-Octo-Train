@@ -243,7 +243,12 @@ window.Chemin = (() => {
   const lire = () => { try { const x = JSON.parse(sessionStorage.getItem(CLE)); return x?.c === moi() && Array.isArray(x.l) ? x.l.filter(e => window.OUTILS.some(o => o.page === e?.p)) : []; } catch { return []; } }, ecrire = l => { try { sessionStorage.setItem(CLE, JSON.stringify({c: moi(), l: l.slice(-MAX)})); } catch {} };
   let revient = false, touche = false;
   const ici = () => { const h = document.querySelector('.barre h1, #page h1, main h1'), t = (h?.textContent || '').replace(/\s+/g, ' ').trim(); return {p: page, h: sur(location.hash), t: t.toUpperCase() === O.nom ? '' : t.slice(0, 60), y: Math.round(scrollY)}; };
-  addEventListener('pagehide', () => { if (accueil || revient || document.documentElement.hasAttribute('data-vitrine')) return; ecrire([...lire().filter(e => e.p !== page), ici()]); });
+  addEventListener('pagehide', () => { if (accueil || revient || window.Mini?.ouvert() || document.documentElement.hasAttribute('data-vitrine')) return; ecrire([...lire().filter(e => e.p !== page), ici()]); });
+  /* Petit lecteur de VIDEO MASTER : l'outil quitté reste ouvert dessous, et se note tout de suite. Dans son cadre, une fois le petit lecteur fermé, on quitte le cadre. */
+  C.noter = () => ecrire([...lire().filter(e => e.p !== page), ici()]);
+  const cadre = () => { try { return parent !== window && parent.Mini?.cadre?.contentWindow === window ? parent : null; } catch { return null; } };
+  C.sortir = u => { const h = cadre(); if (!h?.Mini.ferme) return false; h.location.href = new URL(u, location.href).href; return true; };
+  const changer = async u => { if (C.suivre && await C.suivre(u)) return; if (C.avant && await C.avant() === false) return; if (!C.sortir(u)) location.href = u; };
   const l = lire(), soi = l.find(e => e.p === page), reste = l.filter(e => e.p !== page); ecrire(reste); const but = reste.at(-1);
   /* Même endroit : seulement si l'écran est le même, et tant que l'étudiant n'a pas touché la page. */
   const replacer = e => { let n = 0; for (const t of ['pointerdown', 'wheel', 'keydown']) addEventListener(t, () => { touche = true; }, {once: true, passive: true}); const f = setInterval(() => { if (touche || ++n > 40) return clearInterval(f); if (sur(location.hash) === e.h && document.documentElement.scrollHeight - innerHeight >= e.y) { clearInterval(f); setTimeout(() => { if (!touche) scrollTo(0, e.y); }, 120); } }, 100); };
@@ -252,11 +257,11 @@ window.Chemin = (() => {
   const poser = () => {
     const tete = document.getElementById('tete'); if (!but || !tete || document.getElementById('retour')) return; const o = window.OUTILS.find(x => x.page === but.p), a = document.createElement('a'), b = document.createElement('div'), s = document.createElement('span');
     b.id = 'retour'; a.href = but.p + but.h; a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>'; s.textContent = (accueil ? 'Reprendre : ' : 'Retour : ') + o.nom + (but.t ? ' · ' + but.t : ''); a.append(s); b.append(a); tete.before(b); document.documentElement.classList.add('avec-retour');
-    a.addEventListener('click', async e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (C.avant && await C.avant() === false) return; revient = true; ecrire([...reste.slice(0, -1), but]); try { sessionStorage.setItem(CLE + '-y', but.p); } catch {} location.href = a.href; });
+    a.addEventListener('click', async e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const h = cadre(); if (h && !h.Mini.ferme && h.Mini.page().endsWith('/' + but.p)) return h.Mini.agrandir(); if (C.suivre && await C.suivre(a.href)) return; if (C.avant && await C.avant() === false) return; revient = true; ecrire([...reste.slice(0, -1), but]); try { sessionStorage.setItem(CLE + '-y', but.p); } catch {} if (!C.sortir(a.href)) location.href = a.href; });
     let y = scrollY; addEventListener('scroll', () => { const d = scrollY - y; if (Math.abs(d) < 12) return; y = scrollY; document.documentElement.classList.toggle('retour-cache', d > 0 && y > 60); }, {passive: true});
   };
   /* Tout autre lien vers un outil : enregistrer d'abord ce qui vient d'être fait. */
-  document.addEventListener('click', async e => { const a = e.target.closest?.('a[href]'); if (!C.avant || !a || e.defaultPrevented || a.target || a.download || e.button || e.ctrlKey || e.metaKey || e.shiftKey || a.origin !== location.origin || a.pathname === location.pathname) return; e.preventDefault(); if (await C.avant() !== false) location.href = a.href; });
+  document.addEventListener('click', async e => { const a = e.target.closest?.('a[href]'); if (!(C.avant || cadre()) || !a || e.defaultPrevented || a.target || a.download || e.button || e.ctrlKey || e.metaKey || e.shiftKey || a.origin !== location.origin || a.pathname === location.pathname) return; e.preventDefault(); changer(a.href); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poser); else poser();
   return C;
 })();
