@@ -244,7 +244,7 @@ window.Chemin = (() => {
   let revient = false, touche = false;
   const ici = () => { const h = document.querySelector('.barre h1, #page h1, main h1'), t = (h?.textContent || '').replace(/\s+/g, ' ').trim(); return {p: page, h: sur(location.hash), t: t.toUpperCase() === O.nom ? '' : t.slice(0, 60), y: Math.round(scrollY)}; };
   addEventListener('pagehide', () => { if (accueil || revient || window.Mini?.ouvert() || document.documentElement.hasAttribute('data-vitrine')) return; ecrire([...lire().filter(e => e.p !== page), ici()]); });
-  /* Petit lecteur de VIDEO MASTER : l'outil quitté reste ouvert dessous, et se note tout de suite. Dans son cadre, une fois le petit lecteur fermé, on quitte le cadre. */
+  /* Petit lecteur (mini.js) : l'outil quitté reste ouvert dessous, et se note tout de suite. Dans son cadre, une fois le petit lecteur fermé, on quitte le cadre. */
   C.noter = () => ecrire([...lire().filter(e => e.p !== page), ici()]);
   const cadre = () => { try { return parent !== window && parent.Mini?.cadre?.contentWindow === window ? parent : null; } catch { return null; } };
   C.sortir = u => { const h = cadre(); if (!h?.Mini.ferme) return false; h.location.href = new URL(u, location.href).href; return true; };
@@ -261,9 +261,59 @@ window.Chemin = (() => {
     let y = scrollY; addEventListener('scroll', () => { const d = scrollY - y; if (Math.abs(d) < 12) return; y = scrollY; document.documentElement.classList.toggle('retour-cache', d > 0 && y > 60); }, {passive: true});
   };
   /* Tout autre lien vers un outil : enregistrer d'abord ce qui vient d'être fait. */
-  document.addEventListener('click', async e => { const a = e.target.closest?.('a[href]'); if (!(C.avant || cadre()) || !a || e.defaultPrevented || a.target || a.download || e.button || e.ctrlKey || e.metaKey || e.shiftKey || a.origin !== location.origin || a.pathname === location.pathname) return; e.preventDefault(); changer(a.href); });
+  document.addEventListener('click', async e => { const a = e.target.closest?.('a[href]'); if (!(C.avant || C.suivre || cadre()) || !a || e.defaultPrevented || a.target || a.download || e.button || e.ctrlKey || e.metaKey || e.shiftKey || a.origin !== location.origin || a.pathname === location.pathname) return; e.preventDefault(); changer(a.href); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poser); else poser();
   return C;
+})();
+
+/* MED STUDY TOOLS · mini.js : le petit lecteur de VIDEO MASTER, d'AUDIO MASTER et du catalogue. */
+/* La lecture continue quand l'étudiant change d'écran ou d'outil : cette page reste ouverte dessous, l'écran demandé s'ouvre par-dessus dans un cadre, et l'image (ou le titre de la leçon) passe dans un petit lecteur à déplacer.
+   Une fois le petit lecteur fermé, le prochain changement d'outil redevient une page ordinaire. MEET et la demande d'accès s'ouvrent toujours seuls. */
+window.Mini = (() => {
+  const CLE = 'mst-mini', SEULS = /\/(med-study-meet|acces)\.html$/, $m = s => document.querySelector('#mini ' + s), M = {cadre: null, ferme: false, autre: null}; let P = null, e = null, revenu = 0, chez = '', titre = '', pos = {x: 1, y: 1}; // pos : de 0 à 1, dans la place libre
+  try { const p = JSON.parse(localStorage.getItem(CLE)); if (p?.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1) pos = {x: p.x, y: p.y}; } catch {}
+  const bord = () => { const r = document.documentElement; return {l: 8, t: 8, w: Math.max(0, r.clientWidth - e.offsetWidth - 16), h: Math.max(0, innerHeight - e.offsetHeight - (r.clientWidth < 1000 ? 84 : 16))}; };
+  const poser = () => { if (!e) return; const b = bord(); e.style.left = b.l + pos.x * b.w + 'px'; e.style.top = b.t + pos.y * b.h + 'px'; };
+  const lacher = (x, y) => { const b = bord(); pos = {x: x - b.l > b.w / 2 ? 1 : 0, y: b.h ? Math.min(1, Math.max(0, (y - b.t) / b.h)) : 0}; poser(); try { localStorage.setItem(CLE, JSON.stringify(pos)); } catch {} };
+  const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  function bouton() { const b = $m('[data-m=lire]'); if (!b) return; const l = P.lit(); b.innerHTML = svg(l ? 'M7 4h4v16H7zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z'); b.setAttribute('aria-label', l ? 'Pause' : 'Lire'); ecrire(); }
+  /* Une leçon audio n'a pas d'image : son titre, l'endroit où elle en est, et une barre. */
+  function ecrire() { const z = $m('.dire'); if (!z || !P.texte) return; const [a, b, v] = P.texte(); for (const [s, x] of [['b', a], ['span', b]]) { const o = z.querySelector(s); if (o.textContent !== x) o.textContent = x; } z.querySelector('i').style.width = Math.round((v || 0) * 100) + '%'; }
+  function creer() {
+    e = document.createElement('section'); e.id = 'mini'; e.className = P.format(); e.setAttribute('aria-label', 'Petit lecteur'); const quoi = P.texte ? 'la leçon' : 'la vidéo'; e.innerHTML = `${P.texte ? '<section class="dire" tabindex="0" aria-label="Leçon en cours. Utilisez les flèches du clavier pour déplacer le lecteur."><b></b><span></span><i></i></section>' : '<canvas id="viMiniT" tabindex="0" role="img" aria-label="Vidéo en cours. Glissez-la, ou utilisez les flèches du clavier, pour la déplacer."></canvas>'}<div><button data-m="lire"></button><button data-m="agrandir" aria-label="Revenir à ${quoi}">${svg('M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7')}</button><button data-m="fermer" aria-label="Fermer ${quoi}">${svg('M6 6l12 12M18 6L6 18')}</button></div>`;
+    document.body.append(e); bouton(); poser();
+    e.addEventListener('click', v => { const a = v.target.closest('button')?.dataset.m; if (a === 'lire') { if (!P.lit()) { try { M.autre?.(); } catch {} } P.basculer(); } else if (a === 'agrandir') agrandir(); else if (a === 'fermer') fermer(); });
+    let g = null; e.addEventListener('pointerdown', v => { if (v.button || v.target.closest('button')) return; const r = e.getBoundingClientRect(); g = {x: v.clientX - r.left, y: v.clientY - r.top, x0: v.clientX, y0: v.clientY}; e.setPointerCapture(v.pointerId); });
+    e.addEventListener('pointermove', v => { if (!g || (!g.bouge && Math.hypot(v.clientX - g.x0, v.clientY - g.y0) < 6)) return; g.bouge = true; e.classList.add('tire'); const b = bord(); e.style.left = Math.min(b.l + b.w, Math.max(b.l, v.clientX - g.x)) + 'px'; e.style.top = Math.min(b.t + b.h, Math.max(b.t, v.clientY - g.y)) + 'px'; });
+    const fin = v => { if (!g) return; const x = g; g = null; e.classList.remove('tire'); if (x.bouge) lacher(e.offsetLeft, e.offsetTop); else if (v.type === 'pointerup') agrandir(); }; e.addEventListener('pointerup', fin); e.addEventListener('pointercancel', fin);
+    e.addEventListener('keydown', v => { const d = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[v.key]; if (!d || v.target.closest('button')) return; v.preventDefault(); const b = bord(); lacher(d[0] ? d[0] * 1e4 : e.offsetLeft, Math.min(b.t + b.h, e.offsetTop + d[1] * 48)); });
+  }
+  addEventListener('resize', poser);
+  /* Un autre son démarre dans le cadre : la vidéo se met en pause, pour ne pas parler en même temps. */
+  function ecouter(w) {
+    const taire = () => { if (M.cadre && !M.ferme && P.lit()) P.basculer(); }, E = w.HTMLMediaElement.prototype, jouer = E.play, voix = w.speechSynthesis;
+    E.play = function () { if (!this.muted) { taire(); M.autre = () => this.pause(); } return jouer.call(this); };
+    if (voix) { const dire = voix.speak.bind(voix); try { voix.speak = u => { taire(); M.autre = null; dire(u); }; } catch {} }
+    w.addEventListener('blur', () => { const a = w.document.activeElement; if (a?.tagName === 'IFRAME') taire(); }); // une vidéo YouTube touchée dans la page
+  }
+  const suivreAdresse = () => { try { const w = M.cadre.contentWindow, l = w.location; if (l.origin !== location.origin) return; history.replaceState({mini: 1}, '', l.pathname + l.hash); document.title = w.document.title || titre; } catch {} };
+  function charge() { M.autre = null; let w; try { w = M.cadre.contentWindow; if (w.location.href === 'about:blank') return; if (SEULS.test(w.location.pathname)) { if (!M.ferme) P.quitter?.(); return location.replace(w.location.href); } } catch { return; } suivreAdresse(); w.addEventListener('hashchange', suivreAdresse); ecouter(w); }
+  /* Rend vrai si la vidéo joue et continue dans le petit lecteur, faux si la page peut simplement changer. */
+  function suivre(url) {
+    const h = dansCadre(); if (M.cadre || !P?.lit() || (parent !== window && !h)) return false; const u = new URL(url, location.href); if (u.origin !== location.origin || SEULS.test(u.pathname)) return false;
+    if (h) h.Mini.fermer(); window.Chemin?.noter?.(); chez = location.pathname + location.hash; titre = document.title; M.ferme = false; P.reduire?.(); history.pushState({mini: 1}, '', u.pathname + u.hash);
+    for (const x of document.body.children) if (!/^(SCRIPT|STYLE)$/.test(x.tagName)) { x.inert = true; x.dataset.dessous = ''; } document.body.classList.add('fige');
+    /* Chrome laisse vide un cadre dont deux pages parentes ont déjà la même adresse : on la rend unique. */
+    const f = M.cadre = document.createElement('iframe'); f.id = 'dessus'; f.title = 'Écran ouvert pendant la vidéo'; f.allow = 'autoplay; fullscreen; microphone; clipboard-write; screen-wake-lock'; f.addEventListener('load', charge); if (h) u.search = '?m=' + Date.now(); f.src = u.href; document.body.append(f); creer(); P.peindre?.(); f.focus(); return true;
+  }
+  function agrandir() { if (!M.cadre) return; M.cadre.remove(); M.cadre = null; e?.remove(); e = null; M.autre = null; M.ferme = false; for (const x of document.querySelectorAll('[data-dessous]')) { x.inert = false; delete x.dataset.dessous; } document.body.classList.remove('fige'); if (location.pathname + location.hash !== chez) history.replaceState(null, '', chez); document.title = titre; revenu = Date.now(); P.revenir?.(); }
+  function fermer() { if (M.ferme) return; if (P.lit()) P.basculer(); M.ferme = true; e?.remove(); e = null; M.cadre?.focus(); }
+  /* Dans le cadre, l'écran de la lecture en cours ne s'ouvre pas une seconde fois : la même reprend sa place, une autre ouvre sa page. */
+  const dansCadre = () => { try { return parent !== window && parent.Mini?.cadre?.contentWindow === window ? parent : null; } catch { return null; } };
+  function double(id) { const h = dansCadre(); if (!h || h.Mini.page() !== location.pathname) return false; h.Mini.ceder(id); return true; }
+  function ceder(id) { const l = M.cadre.contentWindow.location.href; setTimeout(() => { if (!M.ferme && P.cours() === id) return agrandir(); P.quitter?.(); history.replaceState(null, '', l); location.reload(); }); }
+  addEventListener('popstate', v => { if (M.cadre && !v.state?.mini) agrandir(); });
+  return Object.assign(M, {brancher: p => { P = p; }, suivre, agrandir, fermer, ceder, double, revient: () => Date.now() - revenu < 500, bouton, enLecture: () => !M.cadre && (parent === window || !!dansCadre()) && !!P?.lit(), ouvert: () => !!M.cadre, page: () => chez.split('#')[0]});
 })();
 
 /* MED STUDY TOOLS · maj.js : usage hors ligne, et mise à jour de chaque outil séparément (voir sw.js). */
