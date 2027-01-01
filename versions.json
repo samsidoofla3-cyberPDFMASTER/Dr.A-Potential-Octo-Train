@@ -47,83 +47,83 @@
   }
  },
  "pdf-master": {
-  "v": 49,
+  "v": 50,
   "fichiers": {
    "pdf-master.html": "ae58e623a6c73a9a0fd109d12eb92403fe41fb00879310d839d7db2281b80d9f",
-   "pdf-master.js": "7500610d99787a4b3f223e0da14850e1750385c38cd5b8f29debb87e9a46c51d",
+   "pdf-master.js": "a8bc9ce6285fe5ee275d4f299f8017aa620412fda753b5ea776a284190c01865",
    "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
   }
  },
  "qcm-master": {
-  "v": 36,
+  "v": 37,
   "fichiers": {
    "qcm-master.html": "27dc8d51c4169433962b55f0e6317d12ceebe5d670e3c9ff97526f9724d9152b",
-   "qcm-master.js": "b4ac263025c414cba61cadd7fe7b8dbbf7db7f7aeb5727ecdb75220bd12fcbf9",
+   "qcm-master.js": "d0e67f5e3301ea4200e26410a39bd7f9dfa235d7d54f037cd7166a6c177e619c",
    "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
   }
  },
  "flashcards": {
-  "v": 35,
+  "v": 36,
   "fichiers": {
    "flashcards.html": "2a14a8c542925f91b82647b651b14db13d861d2678a788f3f0a60c1f7316b668",
-   "flashcards.js": "1a8b7bfd8d490f134129fc603d1a96b176d8991d66dfcb12bbe1d5b43d7dd020",
+   "flashcards.js": "ea9ca29bb3121888b53581b52afa036ac662c427d5cdda3acbb7e51a0c20e66f",
    "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
   }
  },
  "format": {
-  "v": 36,
+  "v": 37,
   "fichiers": {
    "format.html": "7e60cb6d0dc1c128456dac6eb7e3044b2bb91abe5f4caf676125893e686a89b9",
-   "format.js": "0d533cdc1d8dfd0803db3beaf1ff4aaacda7f17ab7f89e1c19483ba7a5c129a6",
+   "format.js": "f1baa93d0f43c0edae29925a51effa749f53031adecd9fccbe900f9e8403a796",
    "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
   }
  },
  "revision-planner": {
-  "v": 34,
+  "v": 35,
   "fichiers": {
    "revision-planner.html": "756b55e936b8f381f4f234a0393492d6486da4520c59eea83325988c17e3311a",
-   "revision-planner.js": "331a25f7983c4d7187cb63b41803699a3ba6825534b6e4849d8c5182675d46fd",
+   "revision-planner.js": "5b2d280a688633bccd383c0ef93a16054f402b1ffb38fdd8eb3c8f98d0b77789",
    "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
   }
  },
  "progress-tracker": {
-  "v": 31,
+  "v": 32,
   "fichiers": {
    "progress-tracker.html": "3efab77b55a68b72ade6a1dcc834c651de79177c33669c4175f236d3705a1754",
-   "progress-tracker.js": "56cc92f75817729ef831777f5b413e0716dc86ef23632cf5d1e99d4fa18a0f96",
+   "progress-tracker.js": "a0f3798a0e0af10eee29218fe5d43a4d1f4651249086d00bd8acc25f801ce439",
    "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
   }
  },
  "clinical-cases": {
-  "v": 33,
+  "v": 34,
   "fichiers": {
    "clinical-cases.html": "5763d0bed3b14f24852f940b5326c6059a2aeab0101b48d49ccfd10eefd7126d",
-   "clinical-cases.js": "ba2fc6d7d91b9433e6086c75dc220bf033a61414cacdb45d0f2fe9ccfbe10bd0",
+   "clinical-cases.js": "c3a4177a99c1442eb147a6d46f0d45d21864a5e7fbf386f8e10536e917997962",
    "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
   }
  },
  "mind-maps": {
-  "v": 30,
+  "v": 31,
   "fichiers": {
    "mind-maps.html": "a8f309e73a32e9c4c8a3ab3569837878c1e842dcfc9af31c7d2c3674cf671cd3",
-   "mind-maps.js": "a22ef5b361636db6bffc6eb83fd1c788b980cfaadb8b4faad1d80c6feb9d5f89",
+   "mind-maps.js": "198b97ea52d884de9d903ea58a3db1caecf3a79ffa72f86c46b8634ebf672f03",
    "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
   }
  },
  "audio-master": {
-  "v": 32,
+  "v": 33,
   "fichiers": {
    "audio-master.html": "127561d1edee52c63fd519c703e21850f52e8511bbed6938b977e1ba190017dc",
-   "audio-master.js": "aa4d8b20816326129fbf1e3d8efe985ec5d197606e0e5aa8147ab10e66d47a99",
+   "audio-master.js": "e3ab0d3f2ee6c3893e668947c72a2c3a286ce322336a92d64cd5f8e0f268129e",
    "lib-mp3.js": "f5fddf8c0f113a7d79eaef8338b5aca9f78cef629161a2d60d8f59cd856cf397",
    "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
   }
  },
  "video-master": {
-  "v": 30,
+  "v": 31,
   "fichiers": {
    "video-master.html": "de783e16af811b2b3853c1dfcceab5fcc1507ee4c7276541521d358f4afed3ac",
-   "video-master.js": "ed73908375fb3f0c5b628da22d76228c2082de9ec274d731a871fca4270d816e",
+   "video-master.js": "b8c28593faa3df619ee2ad564105ae6e5fe07fbc1f5c2e53720946972f2d5fb5",
    "lib-mp3.js": "f5fddf8c0f113a7d79eaef8338b5aca9f78cef629161a2d60d8f59cd856cf397",
    "lib-video.js": "d7b249198db868298835f02d733d4290a9b2c1742779764bc2300bd194f29de7",
    "video-master-exemple.js": "a78094a35f9bd177b3be78d32496abed0a128479c2455cce7066e5190f7d2b2c",
