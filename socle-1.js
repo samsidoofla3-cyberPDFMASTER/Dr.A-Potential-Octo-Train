@@ -234,6 +234,33 @@ window.OUTILS = [
   {id: 'social', nom: 'ESPACE SOCIAL', page: 'espace-social.html', role: 'Regarder les vidéos de Dr.A et défier ses amis sur WhatsApp.', ico: 'M12 9a3 3 0 100 6 3 3 0 000-6zM12 5c6 0 10 3 10 7s-4 7-10 7-10-3-10-7 4-7 10-7zM19 4a1.500 1.500 0 100 3 1.500 1.500 0 000-3zM5 17a1.500 1.500 0 100 3 1.500 1.500 0 000-3z'}
 ];
 
+/* Le chemin de l'étudiant entre les outils : une flèche ramène à l'écran quitté, au même endroit.
+   Gardé dans l'onglet seulement (sessionStorage), et pour un seul compte. */
+window.Chemin = (() => {
+  const CLE = 'mst-chemin', MAX = 8, page = location.pathname.split('/').pop() || 'index.html', accueil = page === 'index.html', O = (window.OUTILS || []).find(o => o.page === page), C = {avant: null};
+  if (!O && !accueil) return C;
+  const moi = () => { try { return window.Comptes?.id || ''; } catch { return ''; } }, sur = h => typeof h === 'string' && /^(#[^\s<>"]{0,200})?$/.test(h) ? h : '';
+  const lire = () => { try { const x = JSON.parse(sessionStorage.getItem(CLE)); return x?.c === moi() && Array.isArray(x.l) ? x.l.filter(e => window.OUTILS.some(o => o.page === e?.p)) : []; } catch { return []; } }, ecrire = l => { try { sessionStorage.setItem(CLE, JSON.stringify({c: moi(), l: l.slice(-MAX)})); } catch {} };
+  let revient = false, touche = false;
+  const ici = () => { const h = document.querySelector('.barre h1, #page h1, main h1'), t = (h?.textContent || '').replace(/\s+/g, ' ').trim(); return {p: page, h: sur(location.hash), t: t.toUpperCase() === O.nom ? '' : t.slice(0, 60), y: Math.round(scrollY)}; };
+  addEventListener('pagehide', () => { if (accueil || revient || document.documentElement.hasAttribute('data-vitrine')) return; ecrire([...lire().filter(e => e.p !== page), ici()]); });
+  const l = lire(), soi = l.find(e => e.p === page), reste = l.filter(e => e.p !== page); ecrire(reste); const but = reste.at(-1);
+  /* Même endroit : seulement si l'écran est le même, et tant que l'étudiant n'a pas touché la page. */
+  const replacer = e => { let n = 0; for (const t of ['pointerdown', 'wheel', 'keydown']) addEventListener(t, () => { touche = true; }, {once: true, passive: true}); const f = setInterval(() => { if (touche || ++n > 40) return clearInterval(f); if (sur(location.hash) === e.h && document.documentElement.scrollHeight - innerHeight >= e.y) { clearInterval(f); setTimeout(() => { if (!touche) scrollTo(0, e.y); }, 120); } }, 100); };
+  const nav = performance.getEntriesByType?.('navigation')[0]?.type; let retour = ''; try { retour = sessionStorage.getItem(CLE + '-y'); sessionStorage.removeItem(CLE + '-y'); } catch {}
+  if (soi && soi.y > 80 && (retour === page || nav === 'back_forward')) replacer(soi);
+  const poser = () => {
+    const tete = document.getElementById('tete'); if (!but || !tete || document.getElementById('retour')) return; const o = window.OUTILS.find(x => x.page === but.p), a = document.createElement('a'), b = document.createElement('div'), s = document.createElement('span');
+    b.id = 'retour'; a.href = but.p + but.h; a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>'; s.textContent = (accueil ? 'Reprendre : ' : 'Retour : ') + o.nom + (but.t ? ' · ' + but.t : ''); a.append(s); b.append(a); tete.before(b); document.documentElement.classList.add('avec-retour');
+    a.addEventListener('click', async e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (C.avant && await C.avant() === false) return; revient = true; ecrire([...reste.slice(0, -1), but]); try { sessionStorage.setItem(CLE + '-y', but.p); } catch {} location.href = a.href; });
+    let y = scrollY; addEventListener('scroll', () => { const d = scrollY - y; if (Math.abs(d) < 12) return; y = scrollY; document.documentElement.classList.toggle('retour-cache', d > 0 && y > 60); }, {passive: true});
+  };
+  /* Tout autre lien vers un outil : enregistrer d'abord ce qui vient d'être fait. */
+  document.addEventListener('click', async e => { const a = e.target.closest?.('a[href]'); if (!C.avant || !a || e.defaultPrevented || a.target || a.download || e.button || e.ctrlKey || e.metaKey || e.shiftKey || a.origin !== location.origin || a.pathname === location.pathname) return; e.preventDefault(); if (await C.avant() !== false) location.href = a.href; });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poser); else poser();
+  return C;
+})();
+
 /* MED STUDY TOOLS · maj.js : usage hors ligne, et mise à jour de chaque outil séparément (voir sw.js). */
 window.Maj = (() => {
 async function verifier() { const c = navigator.serviceWorker?.controller; if (!c || !navigator.onLine) return {}; return new Promise(ok => { const m = new MessageChannel(); m.port1.onmessage = e => ok(e.data || {}); c.postMessage('verifier', [m.port2]); setTimeout(() => ok({}), 6e4); }); }

@@ -21,3 +21,4 @@ a.btn{text-decoration:none}.chapeau{display:flex;flex-wrap:wrap;gap:10px;margin-
 /* BiblioS'OR : une annonce, sans bouton tant que l'accès premium n'existe pas */
 .bibor{margin-top:34px;padding:22px 22px 24px;border-radius:18px;color:#fdf6e3;background:linear-gradient(115deg,#0b1a3a 45%,#6b4d10);border:1px solid #c9a24b}.bibor h2{font-size:clamp(26px,6vw,34px);margin:4px 0 8px;color:#f0cf7f}.bibor .bt{font-weight:700;color:#f0cf7f}.bibor p{max-width:56ch}
 .bibor ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}.bibor li{margin:0;padding:6px 13px;border-radius:99px;font-weight:600;font-size:15px;background:#ffffff1f}
+.son{margin-top:18px}.son h2{margin:0 0 8px;font-size:1.1rem}.son audio{width:100%;display:block}.son p{margin-top:8px}
