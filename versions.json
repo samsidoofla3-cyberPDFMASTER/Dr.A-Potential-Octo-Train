@@ -32,10 +32,10 @@
   }
  },
  "tableau": {
-  "v": 18,
+  "v": 19,
   "fichiers": {
    "index.html": "ffa45c307144eadf944c3803c65d82c428d296569a0d6dc1786b34444ba72bce",
-   "confidentialite.html": "c2c314ad6f9d4b31fff64099835ba69aad6de1e7bf5b79cf443940eb78af07b2",
+   "confidentialite.html": "2b77e8cf7e4bd9cdd8a1ba1dd1c714674ebc2f3a1c04cd5f72099481ddc361ca",
    "vitrine.js": "19fa5221ef86b1b62dca7d5bead2ddc5428c614a83155d052bf84f6e9a3d05f6",
    "tableau.js": "ca2f011c71e8e1f3dbb477464e2a82ed641ad48207fdfa84747b1d0aa4d321c8",
    "tableau.css": "2fcf21c313fe6a110a8d16c1e7ff08291d71e7b930f593bc17cffdccc10f5249",
@@ -164,10 +164,10 @@
   }
  },
  "bibliotheque-visuelle": {
-  "v": 3,
+  "v": 4,
   "fichiers": {
    "bibliotheque-visuelle.html": "ad7d9edbddb9b68736d4a302ac5bb9c1d8e718c12a9fb626041652fac2e8cd23",
-   "bibliotheque-visuelle.js": "6c9eb8eeea6b00011e56ec55e809a3affcf48fd2499d0be31c6055d2a19fcc20",
+   "bibliotheque-visuelle.js": "04ab9ea16f1dfc7adbb2d37cda6b2a4efd222e2b84a55b88ef2f0fbfdd7e7610",
    "bibliotheque-visuelle.css": "f73f74fd3fc56f0b66a1a8c9ea92bd2678ce99f9c2a73c89e22621e40edf6c47",
    "lib-firebase.js": "5b811118abb7afb0f8039dce1de33b859ebbcc55513a91c32d65785db5ddd3c0",
    "video-coli.jpg": "753183b1415697f07579dd23f9608386d90440d9d63c6d5e4ba9730299318fda",
