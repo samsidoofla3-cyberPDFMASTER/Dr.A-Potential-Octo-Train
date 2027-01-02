@@ -1,0 +1,37 @@
+/* BIBLIOTHÈQUE VISUELLE : le reste vient de socle-1.css */
+a.btn{text-decoration:none}.mt{margin-top:16px}
+.filtres{display:flex;gap:8px;overflow-x:auto;padding:4px 3px 10px;scrollbar-width:thin}.filtres button{flex:none;border-radius:99px;border-color:var(--rule);color:var(--ink);background:var(--feuille)}.filtres [aria-pressed=true]{background:var(--act);color:var(--sur);border-color:var(--act)}
+.murs{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));margin-top:14px}
+.carte{min-height:0;padding:0;position:relative;background:var(--feuille);border:1px solid var(--rule);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.carte a{color:inherit;text-decoration:none;display:flex;flex-direction:column;flex:1}.carte a:focus-visible{outline-offset:-3px}.carte a:hover b{text-decoration:underline}
+.vue{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;padding:8px;box-sizing:border-box}
+.carte span{padding:10px 14px 14px;display:grid;gap:2px;overflow-wrap:anywhere;border-top:1px solid var(--rule);flex:1;align-content:start}.carte b{font-size:17px;line-height:1.25}.carte small{color:var(--mut);font-size:14.5px}
+.aime{border:0;background:none;padding:8px;min-width:44px;min-height:44px;color:#5d5148}.aime svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8}.aime[aria-pressed=true]{color:#b3122b}.aime[aria-pressed=true] svg{fill:currentColor}
+.carte .aime{position:absolute;top:6px;right:6px;background:#ffffffd9;border-radius:99px;display:grid;place-items:center}h1+.aime{color:var(--mut)}h1+.aime[aria-pressed=true]{color:var(--red)}
+.deuxcol{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start;margin-top:16px}.deuxcol>*{min-width:0}.grandvue{display:block;width:100%;border-radius:16px;border:1px solid var(--rule);background:#fff;max-height:70vh;object-fit:contain}
+.titre{display:flex;gap:10px;align-items:start}.titre h1{flex:1;font-size:clamp(26px,5vw,36px);overflow-wrap:anywhere;margin:0}
+.classe{display:grid;gap:4px;margin:8px 0}.sources{list-style:none;padding:0;display:grid;gap:12px}.sources li{margin:0;padding:16px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--feuille)}.sources p{margin:4px 0 0}
+.depot{position:relative;overflow:hidden}.depot input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.depot:focus-within{outline:3px solid var(--act);outline-offset:2px}
+#apimport img{max-width:260px;width:100%;border-radius:12px;border:1px solid var(--rule);background:#fff}
+.film .vue{object-fit:cover;object-position:50% 100%;padding:0}.film a::before{content:"";position:absolute;top:12px;left:12px;width:38px;height:38px;border-radius:50%;background:#0a4a42 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l9 6-9 6z' fill='%23fff'/%3E%3C/svg%3E") center/24px no-repeat}video.grandvue{background:#111;width:auto;max-width:100%;margin:0 auto}
+.hero.mince a.btn:not(.p){color:#fff;border-color:#fff;background:none}.hero.mince a.btn:not(.p):hover{background:#ffffff24}
+.idees{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.idees button{text-align:left;max-width:100%;white-space:normal;height:auto}#creation .grandvue{width:auto;max-width:100%}
+/* ESPACE ÉQUIPE : le reste vient de socle-1.css et de studio/style.css */
+.projets{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}.projets>li{margin:0}
+.projet{display:grid;gap:6px;padding:16px 18px;border:1px solid var(--rule);border-left:5px solid var(--act);border-radius:14px;background:var(--feuille);color:inherit;text-decoration:none}.projet b{font-size:19px;line-height:1.25;overflow-wrap:anywhere}.projet:hover b{text-decoration:underline}
+.etat{display:inline-block;font-size:14px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--soft);color:var(--ink);justify-self:start}.etat.fort{background:var(--act);color:var(--sur)}.etat.rouge{background:var(--rose);color:var(--red)}.etats{display:flex;flex-wrap:wrap;gap:8px}
+.filtres button small{font-size:inherit;opacity:.8;margin-left:6px}
+.etapes{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0;margin:16px 0}.etapes li{margin:0;padding-top:9px;border-top:5px solid var(--rule);font-size:15px;color:var(--mut)}.etapes .ok{border-color:var(--act);color:var(--ink)}.etapes [aria-current]{font-weight:700}
+.fil{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:1fr;gap:10px}.fil li{margin:0;padding:12px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--feuille)}.fil p{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere}.fil .row{margin-top:8px}
+.projetvue{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}.projetvue>*{min-width:0}.projetvue .note h2{margin-top:0}
+.lecture{max-width:74ch}.lecture table{border-collapse:collapse;width:100%;margin:14px 0}.lecture td,.lecture th{border:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.lecture img{max-width:100%;border-radius:10px;background:#fff}.lecture .defile{overflow-x:auto}.lecture ul{margin:6px 0}
+.neuf{background:var(--soft);box-shadow:-5px 0 0 var(--act);padding-left:8px}.parti{text-decoration:line-through;color:var(--mut)}
+.qv{font-weight:700}textarea{width:100%;box-sizing:border-box}
+.credits{white-space:pre-line;overflow-wrap:anywhere}#page h1{overflow-wrap:anywhere}form .op{margin-top:14px}form>.sm{margin-top:6px}
+@media(max-width:640px){.fil{grid-template-columns:1fr}}
+.commune .vue{aspect-ratio:4/3}.commune .row{padding:0 12px 14px;margin-top:0}
+.lecture h2,.lecture h3,.lecture h4{margin:20px 0 6px}.lecture p{margin:0 0 8px}
+/* LABORATOIRE : le reste vient de socle-1.css, studio/style.css et equipe/style.css */
+.lot{margin:26px 0 0}#media{width:100%}video#media{width:auto;max-height:62vh}#pages{display:grid;gap:14px}#pages canvas{width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}
+.fil .moi{border-left:5px solid var(--act)}.lecture li.red,details li.red{color:var(--red)}
+.lecture :is(h2,h3,h4)::before{display:none}.lecture h2{font-size:1.35rem}.lecture h3{font-size:1.15rem}
