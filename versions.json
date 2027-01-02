@@ -164,12 +164,13 @@
   }
  },
  "bibliotheque-visuelle": {
-  "v": 5,
+  "v": 6,
   "fichiers": {
    "bibliotheque-visuelle.html": "ad7d9edbddb9b68736d4a302ac5bb9c1d8e718c12a9fb626041652fac2e8cd23",
-   "bibliotheque-visuelle.js": "168aa177ba0c9c0ce3057faeed1cc9578774f46052f118681a8153add29f4d63",
+   "bibliotheque-visuelle.js": "98b0c980e5c3d442363b791349d8dee3df4ef8c3f57221ea7df3eaadc9dfefbe",
    "bibliotheque-visuelle.css": "f73f74fd3fc56f0b66a1a8c9ea92bd2678ce99f9c2a73c89e22621e40edf6c47",
    "lib-firebase.js": "5b811118abb7afb0f8039dce1de33b859ebbcc55513a91c32d65785db5ddd3c0",
+   "video-coli-3d.jpg": "bfc2a02a15adae9e67104c39189f3d798f1e65d00bc2bfce242cac761e7c34bd",
    "video-coli.jpg": "753183b1415697f07579dd23f9608386d90440d9d63c6d5e4ba9730299318fda",
    "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
   }
