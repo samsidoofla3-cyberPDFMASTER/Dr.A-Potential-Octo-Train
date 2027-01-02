@@ -19,10 +19,10 @@
   }
  },
  "socle-1": {
-  "v": 36,
+  "v": 37,
   "fichiers": {
-   "socle-1.js": "22cdba4e16b151a0df35420117785d710d16837847984dc2b9098506a867a733",
-   "socle-1.css": "910c8073ec6e4562bcc9807f481123db25a9abe5625d953b6fe5d1fdd99f45a7"
+   "socle-1.js": "585251b01a10cdce98481a27f065a5b24f1a0c9c2679d0fea4855b4e836663c7",
+   "socle-1.css": "c2ba0c14c16bb1523933fd6340a4f79a1dac049cdbb957533abee60be1d20663"
   }
  },
  "passerelle-ia": {
@@ -32,13 +32,14 @@
   }
  },
  "tableau": {
-  "v": 24,
+  "v": 25,
   "fichiers": {
-   "index.html": "fa35d74417cd938fb1097a5678288bdf7c541b6f745805ef85a2f2ff070dbd3f",
+   "index.html": "ca59ddf1dc04cab38ddece0132093cb35b30f3138ee38a02991420ddb1232366",
    "confidentialite.html": "e4677dae12462cddc29a3bac1a55949ec3c6648bab03653192766beb7269bf17",
    "vitrine.js": "19fa5221ef86b1b62dca7d5bead2ddc5428c614a83155d052bf84f6e9a3d05f6",
-   "tableau.js": "0c2220089d97959be021f5fea2bc94ead0885c571c4d1d001d90653a6d67d35c",
+   "tableau.js": "e501e8c42ee49cc7dff7c5b5ee95fe279f4c9c7fb5d4d8840cc422ff3da252d5",
    "tableau.css": "2fcf21c313fe6a110a8d16c1e7ff08291d71e7b930f593bc17cffdccc10f5249",
+   "lib-index.js": "896b2406fdea69d087582874377170017224e45c3b8ea14ccd1d4772c358f328",
    "manifest.webmanifest": "5326308bed5ec80471b6a9458254e0eba65a2014ad68ac41ace06d3e7aca3e3e",
    "sigle-192.png": "46b17af3977794ec6e2ea3fec95e73c3563ed5ad91591665a1377101801a89da",
    "sigle-512.png": "82f00b0476647ff7676604a26e7ed82456b22b8689f26a7398ae07926d08059a",
@@ -164,10 +165,10 @@
   }
  },
  "bibliotheque-visuelle": {
-  "v": 6,
+  "v": 7,
   "fichiers": {
    "bibliotheque-visuelle.html": "ad7d9edbddb9b68736d4a302ac5bb9c1d8e718c12a9fb626041652fac2e8cd23",
-   "bibliotheque-visuelle.js": "98b0c980e5c3d442363b791349d8dee3df4ef8c3f57221ea7df3eaadc9dfefbe",
+   "bibliotheque-visuelle.js": "8a55f0c844f45795d33e5089129948ec4987119acc31d8b8c1d5c22a7e043ea2",
    "bibliotheque-visuelle.css": "f73f74fd3fc56f0b66a1a8c9ea92bd2678ce99f9c2a73c89e22621e40edf6c47",
    "lib-firebase.js": "5b811118abb7afb0f8039dce1de33b859ebbcc55513a91c32d65785db5ddd3c0",
    "video-coli-3d.jpg": "bfc2a02a15adae9e67104c39189f3d798f1e65d00bc2bfce242cac761e7c34bd",
@@ -176,10 +177,10 @@
   }
  },
  "studio-personnages": {
-  "v": 3,
+  "v": 4,
   "fichiers": {
    "studio-personnages.html": "6fa7d2b78877fd22ce55efd5ea8bb53e7e45f1f867ae58fd605f964e531bad73",
-   "studio-personnages.js": "13669c7e921ede622959d90be5fa1f6edda618df2c4e245297378a4f1fca07ed",
+   "studio-personnages.js": "3244cc2f722d30c48adb7db4c731a5abfdb7e4a90f28b62ea28247645ec8db09",
    "studio-personnages.css": "9d66b9da3ee1310022889d8a0de174516079b4d53883ea6438b40a29e7c9faa1",
    "lib-firebase.js": "5b811118abb7afb0f8039dce1de33b859ebbcc55513a91c32d65785db5ddd3c0",
    "lib-video.js": "d7b249198db868298835f02d733d4290a9b2c1742779764bc2300bd194f29de7",
