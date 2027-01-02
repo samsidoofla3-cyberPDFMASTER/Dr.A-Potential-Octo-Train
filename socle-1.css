@@ -75,6 +75,7 @@ nav :is(button,a)[aria-current]{color:var(--act)}nav :is(button,a)[aria-current]
 .txt .t1{border-bottom:5px solid var(--jaune);padding-bottom:4px}.txt .np{color:var(--mut);font-size:14px;border-top:1px dashed var(--rule);margin:18px 0 10px;padding-top:4px}
 .txt figure{margin:12px 0}.txt figure img{display:block;max-width:100%;max-height:70vh;background:#fff;border:1px solid var(--rule);border-radius:4px;margin-bottom:4px}
 a{color:inherit;text-underline-offset:3px}
+.pv{font-weight:600;color:var(--red)}.pv.ok{color:light-dark(#1b7a3d,#7fd69b)}.pv.cor,.pv.div{color:light-dark(#b85400,#ffb066)}.preuves .pv:not(:last-child){margin-right:10px}.srcs{overflow-wrap:anywhere}
 .ill{background:var(--rose);color:var(--red);font-weight:600;padding:0 3px;border-radius:3px}
 .fic figure{margin:10px 0}.fic figure img{display:block;max-width:100%;max-height:60vh;background:#fff;border:1px solid var(--rule);border-radius:4px;margin-bottom:4px}
 .paire{border-top:1px solid var(--rule);padding:12px 0}.paire .seg{margin-top:8px;flex-wrap:wrap}.paire p+p{margin-top:6px}.redites .paire button{margin-top:6px}
