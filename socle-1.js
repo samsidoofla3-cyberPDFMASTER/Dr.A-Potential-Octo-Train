@@ -389,13 +389,33 @@ window.Chemin = (() => {
   history.replaceState = (e, ...a) => remplacer({...(e || {}), mstP: prof}, ...a);
   try { remplacer({...(history.state || {}), mstP: prof}, ''); } catch {}
   addEventListener('hashchange', () => { clearTimeout(attente); if (P() == null) { if (navigator.userActivation?.hasBeenActive !== false) prof++; try { remplacer({...(history.state || {}), mstP: prof}, ''); } catch {} } else prof = P(); marquer(); });
+  /* Écrans sans adresse à eux (onglet du planning, cas ouvert, série de QCM…) : l'outil décrit son écran (« lire ») et sait y revenir (« rendre »).
+     Un changement fait par l'étudiant devient une étape de plus, avec la même adresse ; le reste met seulement l'étape à jour. */
+  C.ecrans = (lire, rendre) => {
+    let revient2 = false, prevu = 0; const actif = () => navigator.userActivation?.hasBeenActive !== false;
+    const noter = () => {
+      prevu = 0; const s = history.state; if (s?.liseuse || s?.mini || revient2) return; const ec = lire(); if (!ec) return;
+      if (s?.mstP == null) { if (actif()) prof++; remplacer({...(s || {}), mstP: prof, ec}, ''); }
+      else if (!s.ec || !actif() || s.ec === ec) { if (s.ec !== ec) remplacer({...s, ec}, ''); return; }
+      else if (rempli(s.ec, ec)) remplacer({...s, ec}, '');
+      else { prof++; history.pushState({mstP: prof, ec}, '', location.href); } marquer();
+    };
+    /* Une valeur d'office posée au premier affichage n'est pas un nouvel écran. */
+    const rempli = (a, b) => { const x = JSON.parse(a), y = JSON.parse(b); return Object.keys(y).every(k => y[k] === x[k] || !x[k] && /^(sec|ong)$/.test(k)); };
+    const plusTard = () => { if (!prevu) prevu = setTimeout(noter); }, z = document.getElementById('page'); if (z) new MutationObserver(plusTard).observe(z, {childList: true}); addEventListener('hashchange', plusTard);
+    addEventListener('popstate', async () => {
+      const s = history.state; if (s?.mstP == null) return; clearTimeout(attente); prof = s.mstP; marquer(); if (!s.ec || s.ec === lire()) return;
+      revient2 = true; try { await rendre(JSON.parse(s.ec)); } catch (e) { console.warn('Retour', e); } finally { setTimeout(() => { revient2 = false; noter(); }, 60); }
+    });
+    plusTard();
+  };
   const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, passe = () => { try { return JSON.parse(localStorage.getItem('mst-acces')) || {}; } catch { return {}; } };
   C.outils = () => window.OUTILS.filter(o => o.page && (!o.chef || passe().chef) && (!o.equipe || passe().chef || passe().equipe));
   const nomme = e => window.OUTILS.find(x => x.page === e.p).nom + (e.t ? ' · ' + e.t : '');
   const marquer = () => {
     const a = document.querySelector('#retour .r'); if (!a) return; const dedans = prof > 0 && !accueil;
-    a.hidden = accueil && !but; a.href = but ? but.p + but.h : CHEZ; const z = a.querySelector('span'), i = document.createElement('i'); z.textContent = dedans ? 'Retour' : but ? nomme(but) : 'Accueil'; if (!dedans && but) { i.textContent = accueil ? 'Reprendre : ' : 'Retour : '; z.prepend(i); a.title = z.textContent; }
-    const m = document.querySelector('#retour [aria-label=Accueil]'); if (m) m.hidden = !dedans && !but; // la flèche y mène déjà
+    a.hidden = accueil && !but; a.href = but ? but.p + but.h : CHEZ; const z = a.querySelector('span'), i = document.createElement('i'); z.textContent = dedans || !but ? 'Retour' : nomme(but); if (!dedans && but) { i.textContent = accueil ? 'Reprendre : ' : 'Retour : '; z.prepend(i); } a.title = dedans ? 'Écran précédent' : but ? z.textContent : 'Retour à l\'accueil';
+    const m = document.querySelector('#retour [aria-label=Accueil]'); if (m) m.hidden = false; // « Retour » va à l'écran précédent, la maison à l'accueil
   };
   const versAvant = async u => {
     const h = cadre(); if (but && h && !h.Mini.ferme && h.Mini.page().endsWith('/' + but.p)) return h.Mini.agrandir(); if (C.suivre && await C.suivre(u)) return; if (C.avant && await C.avant() === false) return;
@@ -405,7 +425,8 @@ window.Chemin = (() => {
     const tete = document.getElementById('tete'); if (!tete || document.getElementById('retour') || (accueil && !document.documentElement.classList.contains('membre') && !window.PM_HOTE)) return; const b = document.createElement('div');
     b.id = 'retour'; b.innerHTML = `<div><a class="r" href="${CHEZ}">${svg('M20 12H5M11 5l-7 7 7 7')}<span></span></a>${accueil ? '' : `<a class="c" href="${CHEZ}" aria-label="Accueil" title="Accueil">${svg('M4 11l8-7 8 7v9h-5v-6H9v6H4z')}</a>`}${window.Recherche ? `<button class="c" data-chemin="chercher" aria-label="Chercher un document, des QCM" title="Chercher">${svg('M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5')}</button>` : ''}<button class="c o" data-chemin="outils" aria-haspopup="dialog">${svg('M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z')}<b>Outils</b></button></div>`;
     tete.before(b); document.documentElement.classList.add('avec-retour'); marquer();
-    b.querySelector('.r').addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (prof > 0 && !accueil) { const u = location.href; clearTimeout(attente); attente = setTimeout(() => { if (location.href === u) { prof = 0; versAvant(but ? but.p + but.h : CHEZ); } }, 500); return history.back(); } versAvant(e.currentTarget.href); });
+    b.querySelector('.r').addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (prof > 0 && !accueil) { const u = location.href; clearTimeout(attente); attente = setTimeout(() => { attente = setTimeout(() => { if (location.href === u) { prof = 0; versAvant(but ? but.p + but.h : CHEZ); } }, 700); }, 1100); // en deux temps : une page figée par la 3D finit d'abord son retour
+      return history.back(); } versAvant(e.currentTarget.href); });
     b.addEventListener('click', e => { const q = e.target.closest('[data-chemin]')?.dataset.chemin; if (q === 'outils') tous(); else if (q === 'chercher') window.Recherche.ouvrir(); });
     let y = scrollY; addEventListener('scroll', () => { const d = scrollY - y; if (Math.abs(d) < 12) return; y = scrollY; document.documentElement.classList.toggle('retour-cache', d > 0 && y > 60 && !!document.querySelector('.barre')); }, {passive: true}); // la barre ne s'efface que pendant la lecture d'un cours
   };
