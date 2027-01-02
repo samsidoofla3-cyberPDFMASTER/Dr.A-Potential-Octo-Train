@@ -7,7 +7,7 @@
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const PASSE = 'mst-acces', hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''), jour = t => new Date(t).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
 const cible = () => { const x = decodeURIComponent(location.hash.slice(1)); return /^(\.\/|[a-z-]+\.html)(#.*)?$/.test(x) && !/^acces/.test(x) ? x : ''; }, gerer = () => location.hash === '#gerer';
-let auth, base, qui = null, fiche = null, chef = false, L = [], occ = false, err = '', mail = '', oter = '', minuterie;
+let auth, base, qui = null, fiche = null, chef = false, membre = false, L = [], occ = false, err = '', mail = '', oter = '', minuterie;
 const erreur = c => Object.assign(Error(c), {code: c}), delai = (p, ms = 12e3) => { let t; return Promise.race([p, new Promise((_, ko) => { t = setTimeout(() => ko(erreur('unavailable')), ms); })]).finally(() => clearTimeout(t)); };
 const MSG = {'auth/invalid-credential': 'E-mail ou mot de passe incorrect.', 'auth/wrong-password': 'E-mail ou mot de passe incorrect.', 'auth/user-not-found': 'E-mail ou mot de passe incorrect.', 'auth/email-already-in-use': 'Un compte existe déjà avec cet e-mail. Touchez « Se connecter ».', 'auth/weak-password': 'Mot de passe trop court : 6 caractères au minimum.', 'auth/invalid-email': 'Cet e-mail n\'est pas valide.', 'auth/too-many-requests': 'Trop d\'essais. Attendez quelques minutes.', 'auth/user-disabled': 'Ce compte a été désactivé.', 'auth/popup-blocked': 'Le navigateur a bloqué la fenêtre de Google. Utilisez votre e-mail.', 'auth/popup-closed-by-user': '', 'auth/cancelled-popup-request': '', 'permission-denied': 'Le serveur refuse cette action.', 'resource-exhausted': 'La limite gratuite du jour est atteinte. Réessayez demain.', cle: 'Ce texte n\'est pas une clé valable.', push: 'La notification n\'est pas partie. Réessayez dans un moment.', 'push-cle': 'Le serveur d\'accès n\'a pas encore la clé des notifications (PUSH_CLE, chez Cloudflare).'};
 const dire = e => { console.warn('Accès', e?.code || e); return MSG[e?.code] ?? 'Le serveur ne répond pas. Vérifiez votre connexion, puis réessayez.'; };
@@ -27,7 +27,7 @@ async function prendreCles() {
   const l = []; (await delai(FB.getDocs(FB.query(FB.collection(base, 'acces_cles'), FB.limit(20))))).forEach(d => l.push([d.id, d.data().cle]));
   const K = await Promise.all(l.map(async ([id, c]) => [id, await crypto.subtle.importKey('raw', Uint8Array.from(atob(c), x => x.charCodeAt(0)), 'AES-GCM', false, ['decrypt'])])); await magasin(s => { s.clear(); K.forEach(([id, k]) => s.put(k, id)); }); return K.length;
 }
-const laisser = () => { sessionStorage.removeItem('mst-acces-essai'); localStorage.setItem(PASSE, JSON.stringify({uid: qui.uid, vu: Date.now(), ...(chef ? {chef: 1, attente: L.filter(x => x.statut === 'attente').length} : {})})); };
+const laisser = () => { sessionStorage.removeItem('mst-acces-essai'); localStorage.setItem(PASSE, JSON.stringify({uid: qui.uid, vu: Date.now(), ...(membre ? {equipe: 1} : {}), ...(chef ? {chef: 1, attente: L.filter(x => x.statut === 'attente').length} : {})})); };
 const lister = async () => { const l = []; (await delai(FB.getDocs(FB.query(FB.collection(base, 'acces'), FB.limit(500))))).forEach(d => l.push({id: d.id, ...d.data()})); L = l.sort((a, b) => b.t - a.t); };
 
 /* ---------- Notifications du propriétaire ---------- */
@@ -48,6 +48,7 @@ async function voir() {
   if (!fiche) try { await lister(); chef = true; } catch (e) { if (e.code !== 'permission-denied') throw e; }
   if (chef) try { const s = await abonnement(); averti = !!s; if (s) await ranger(s); } catch (e) { console.warn('Notifications', e?.code || e); }
   if (chef || fiche?.statut === 'accepte') {
+    membre = !chef && await delai(FB.getDoc(D('equipe', qui.uid))).then(d => d.exists(), () => false); // collaborateur de l'espace équipe ?
     const n = await prendreCles(); if (n || !chef) laisser(); if (!n && !chef) err = 'Votre accès est accepté, mais les outils ne sont pas encore ouverts. Réessayez plus tard.';
     if (n && (!chef || cible()) && !gerer()) return location.replace(cible() || './');
   } else { await oublier(); if (fiche?.statut === 'attente' && qui.emailVerified !== fiche.verifie) await FB.setDoc(D('acces', qui.uid), {...fiche, verifie: qui.emailVerified}).catch(() => {}); }

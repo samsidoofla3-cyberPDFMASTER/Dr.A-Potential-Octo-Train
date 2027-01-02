@@ -235,6 +235,7 @@ window.OUTILS = [
   {id: 'personnages', nom: 'STUDIO DES PERSONNAGES', page: 'studio-personnages.html', role: 'Créer des organes et des personnages qui parlent, puis en faire des dialogues animés.', ico: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 3.500a4 4 0 010 7M18 14c2.500 1 4 3.500 4 7'},
   {id: 'anatomie', nom: 'ANATOMIE 3D', page: 'studio-anatomie.html', role: 'Tourner le corps en trois dimensions, retirer des couches, lire les noms et en tirer des images pour vos cours et vos vidéos.', ico: 'M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12L3 7M12 12v10'},
   {id: 'meet', nom: 'MED STUDY MEET', page: 'med-study-meet.html', role: 'Se réunir en vidéo pour réviser à plusieurs.', ico: 'M3 6h12v9H3zM15 10l6-3v7l-6-3M6 19h6'},
+  {id: 'equipe', equipe: 1, nom: 'ESPACE ÉQUIPE', page: 'espace-equipe.html', role: 'Préparer un cours à plusieurs, le faire relire, puis le publier dans le catalogue.', ico: 'M4 5h6l2 2h8v12H4zM9.500 13a1.800 1.800 0 100-3.600 1.800 1.800 0 000 3.600zM14.500 13a1.800 1.800 0 100-3.600 1.800 1.800 0 000 3.600zM6.500 17c0-2 1.300-3 3-3s3 1 3 3M14 14.200c2-.2 3.500.8 3.500 2.800'}, // « equipe » : montré aux seuls membres de l'équipe
   {id: 'social', nom: 'ESPACE SOCIAL', page: 'espace-social.html', role: 'Regarder les vidéos de Dr.A et défier ses amis sur WhatsApp.', ico: 'M12 9a3 3 0 100 6 3 3 0 000-6zM12 5c6 0 10 3 10 7s-4 7-10 7-10-3-10-7 4-7 10-7zM19 4a1.500 1.500 0 100 3 1.500 1.500 0 000-3zM5 17a1.500 1.500 0 100 3 1.500 1.500 0 000-3z'}
 ];
 

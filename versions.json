@@ -1,9 +1,9 @@
 {
  "acces": {
-  "v": 4,
+  "v": 5,
   "fichiers": {
    "acces.html": "9f821a75883d7727902f75f121fa2f8c468d1d23aae150c9dedb6b9874827bb7",
-   "acces.js": "eff8d26fb380e530d294f65599127a380231954c7d693345fd93a1270af90156",
+   "acces.js": "704dc617b8b47868ab5bc840058cd7a8cdbe6d00bc9da78f4e4571aeb2d0725c",
    "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
   }
  },
@@ -19,10 +19,10 @@
   }
  },
  "socle-1": {
-  "v": 34,
+  "v": 35,
   "fichiers": {
-   "socle-1.js": "94554e1f438edc05c725763e9fb944e65b678366e40a02ee9b84feda127bf956",
-   "socle-1.css": "7b4e685da3fc1c1a33fadf0a28affa26abecb2f1dd83ecd6e036c82e6df63745"
+   "socle-1.js": "8e6d477acd74232546f164c6eb2d922f0ad92bab6ec2e37de669386eb9eb9b14",
+   "socle-1.css": "7be7779af02ecc2a3f6efc474b7b23e065c7870e33fcaff365072e8584594c49"
   }
  },
  "passerelle-ia": {
@@ -32,12 +32,12 @@
   }
  },
  "tableau": {
-  "v": 22,
+  "v": 23,
   "fichiers": {
    "index.html": "ba9fd75ac1ba27b1d76b63cc2f83385c49d21a9bf7ac091fd3a914af0251eb21",
    "confidentialite.html": "e4677dae12462cddc29a3bac1a55949ec3c6648bab03653192766beb7269bf17",
    "vitrine.js": "19fa5221ef86b1b62dca7d5bead2ddc5428c614a83155d052bf84f6e9a3d05f6",
-   "tableau.js": "07bd9d0e222d888bd425ad90295d5faebd2ed649ec1b00f2230af126193c704f",
+   "tableau.js": "0c2220089d97959be021f5fea2bc94ead0885c571c4d1d001d90653a6d67d35c",
    "tableau.css": "2fcf21c313fe6a110a8d16c1e7ff08291d71e7b930f593bc17cffdccc10f5249",
    "manifest.webmanifest": "5326308bed5ec80471b6a9458254e0eba65a2014ad68ac41ace06d3e7aca3e3e",
    "sigle-192.png": "46b17af3977794ec6e2ea3fec95e73c3563ed5ad91591665a1377101801a89da",
@@ -153,10 +153,10 @@
   }
  },
  "catalogue": {
-  "v": 5,
+  "v": 6,
   "fichiers": {
    "catalogue.html": "857e5bc91620a7a1f117e5ead50290b121f96261b57bcbc7f99d23094274fc77",
-   "catalogue.js": "c044076ad64c5ecc483f793265ce7cd8c1bdc4cb03f6acc472eda2a13cfaab9b",
+   "catalogue.js": "0c30f1b6f10a4ef9ffeca4cd775e0380e7158738cb981b9d4c18056c48e16828",
    "catalogue.css": "2417f9e753e9d3090cbb65132e8c66b287fc0d4274957e27023c1872443533a4",
    "lib-firebase.js": "5b811118abb7afb0f8039dce1de33b859ebbcc55513a91c32d65785db5ddd3c0",
    "lib-generation.js": "4d1d08766a0d079e3744246c255a73b9b1c29933929d9706f1b98c0da52abbba",
@@ -183,6 +183,17 @@
    "studio-personnages.css": "9d66b9da3ee1310022889d8a0de174516079b4d53883ea6438b40a29e7c9faa1",
    "lib-firebase.js": "5b811118abb7afb0f8039dce1de33b859ebbcc55513a91c32d65785db5ddd3c0",
    "lib-video.js": "d7b249198db868298835f02d733d4290a9b2c1742779764bc2300bd194f29de7",
+   "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
+  }
+ },
+ "espace-equipe": {
+  "v": 1,
+  "fichiers": {
+   "espace-equipe.html": "c403c0db0d2e76f1119598477e8a591558daea8c09e2a219c4c81cc60f783f23",
+   "espace-equipe.js": "759e7c11e25b01f774092f000a3986bafc10406285bd29a4921a8ebf7720ca5b",
+   "espace-equipe.css": "fd962c38e54a85cac73f6358bdbaff34d789a4f7b86ff4cafed70ebcb3fe579f",
+   "lib-firebase.js": "5b811118abb7afb0f8039dce1de33b859ebbcc55513a91c32d65785db5ddd3c0",
+   "lib-generation.js": "4d1d08766a0d079e3744246c255a73b9b1c29933929d9706f1b98c0da52abbba",
    "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
   }
  },
