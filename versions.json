@@ -19,10 +19,10 @@
   }
  },
  "socle-1": {
-  "v": 35,
+  "v": 36,
   "fichiers": {
-   "socle-1.js": "8e6d477acd74232546f164c6eb2d922f0ad92bab6ec2e37de669386eb9eb9b14",
-   "socle-1.css": "7be7779af02ecc2a3f6efc474b7b23e065c7870e33fcaff365072e8584594c49"
+   "socle-1.js": "22cdba4e16b151a0df35420117785d710d16837847984dc2b9098506a867a733",
+   "socle-1.css": "910c8073ec6e4562bcc9807f481123db25a9abe5625d953b6fe5d1fdd99f45a7"
   }
  },
  "passerelle-ia": {
@@ -32,9 +32,9 @@
   }
  },
  "tableau": {
-  "v": 23,
+  "v": 24,
   "fichiers": {
-   "index.html": "ba9fd75ac1ba27b1d76b63cc2f83385c49d21a9bf7ac091fd3a914af0251eb21",
+   "index.html": "fa35d74417cd938fb1097a5678288bdf7c541b6f745805ef85a2f2ff070dbd3f",
    "confidentialite.html": "e4677dae12462cddc29a3bac1a55949ec3c6648bab03653192766beb7269bf17",
    "vitrine.js": "19fa5221ef86b1b62dca7d5bead2ddc5428c614a83155d052bf84f6e9a3d05f6",
    "tableau.js": "0c2220089d97959be021f5fea2bc94ead0885c571c4d1d001d90653a6d67d35c",
@@ -206,6 +206,22 @@
    "lib-3d.js": "e8f2497e38f7d5b37f1e654b7ccf6c692be739e76265f97bbbb65e9089620b8d",
    "lib-firebase.js": "5b811118abb7afb0f8039dce1de33b859ebbcc55513a91c32d65785db5ddd3c0",
    "lib-video.js": "d7b249198db868298835f02d733d4290a9b2c1742779764bc2300bd194f29de7",
+   "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
+  }
+ },
+ "studio-film3d": {
+  "v": 1,
+  "fichiers": {
+   "studio-film3d.html": "a6bfa3dd641376c231d8c7a172b95ed2ba9f8e6a60acfb03ae198c9b17e0d020",
+   "studio-film3d.js": "6cd91ce87065ed1d22e58b071fac00d9be990d0eb34a98a4dfe9acabaad93b1d",
+   "studio-film3d.css": "a635e384ef536a4c6bff7740134240368726c7a2a1406e7e3c9fba803c9de2e5",
+   "lib-film3d.js": "51ff1959b62b7912542ae9f0861b92b9a3c30335cb83c647fe5bd25bf96a704b",
+   "lib-firebase.js": "5b811118abb7afb0f8039dce1de33b859ebbcc55513a91c32d65785db5ddd3c0",
+   "lib-video.js": "d7b249198db868298835f02d733d4290a9b2c1742779764bc2300bd194f29de7",
+   "film3d-coli.jpg": "23254f16dcf10b7e3eda44bb20b41e4d9f77098fd5edd4956b98f928bc6ffdc7",
+   "film3d-soif.jpg": "6966c9919da27947b02a01c2487be07f0c392e229653944398995552b98dd565",
+   "film3d-troupe.jpg": "92e847a974f70c52ca52efff7ded78e70bad2462102709b793a1225be36779b0",
+   "film3d-vide.jpg": "a25c6ed944c58cd1f051918e0eeb00a3b485673f40b8001435c0a0d206c3bb03",
    "ouvrir.js": "46b2580acb6dbc26492ac292ae3eb7d3f0cd2e350758a04282c2236c27ee8dbb"
   }
  }
