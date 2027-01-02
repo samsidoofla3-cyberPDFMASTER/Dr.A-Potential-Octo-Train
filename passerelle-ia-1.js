@@ -310,11 +310,16 @@ async function tester(signal) {
 /* Lit l'objet JSON d'une réponse, même entouré de texte ou d'un bloc de code. */
 function objet(t) {
   const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw erreur('format');
-  const s = t.slice(a, b + 1); try { return JSON.parse(s); } catch { try { return JSON.parse(s.replace(/[\u201c\u201d](?=\s*[:,}\]])|(?<=[{,[:]\s*)[\u201c\u201d]/g, '"').replace(/,\s*([}\]])/g, '$1')); } catch { throw erreur('format'); } }
+  const s = t.slice(a, b + 1); try { return JSON.parse(s); } catch { try { return JSON.parse(s.replace(/[\u201c\u201d](?=\s*[:,}\]])|(?<=[{,[:]\s*)[\u201c\u201d]/g, '"').replace(/,\s*([}\]])/g, '$1')); } catch { try { return JSON.parse(recoudre(s)); } catch { throw erreur('format'); } } }
 }
+/* Un modèle léger oublie parfois les guillemets d'une valeur, ou la virgule après elle (vu le 2 janvier 2027 avec gemini-flash-lite-latest). Essayé seulement quand la réponse est illisible. */
+const recoudre = s => s.replace(/("\w{1,20}"\s*:\s*)(?!true\b|false\b|null\b)([^\s"[{\d-][^"{}[\]]*?)"?\s*(,?)\s*(?="\w{1,20}"\s*:|[}\]])/g, (_, c, v, g, i, t) => `${c}${JSON.stringify(v.trim().replace(/,$/, ''))}${/^\s*"/.test(t.slice(i + _.length)) ? ',' : ''}`).replace(/(")(\s*\n\s*)(?="\w{1,20}"\s*:)/g, '$1,$2').replace(/,\s*([}\]])/g, '$1');
 async function demander(d, signal, brut) { // brut : rend le texte tel quel
   const m = moteur(); if (!m.pret() || m.manuel) throw erreur('cle'); if (!enLigne()) throw erreur('hors-ligne'); if (d.images?.length && !m.images) throw erreur('image');
-  const {texte} = await m.envoyer(d, signal); return brut ? texte : objet(texte);
+  for (let n = 0;; n++) { // réponse illisible : redemandée une seule fois
+    const {texte} = await m.envoyer(d, signal); if (brut) return texte;
+    try { return objet(texte); } catch (e) { if (n || signal?.aborted) throw Object.assign(e, {redemande: true}); console.warn('Réponse illisible, nouvel essai'); }
+  }
 }
 const etat = id => { const f = Fournisseurs.lire(id), b = bloc(id); return {id, nom: f.nom, pret: !!(b.cle && b.modele), verrou: b.coffre === 'phrase' && !b.cle, modele: b.modele}; };
 return {compte, oublier, enregistrerCle, effacerCle, deverrouiller, demander, parler, copierVoix: surVoix('copierVoix'), mesVoix: surVoix('mesVoix'), oterVoix: surVoix('oterVoix'), tester, modeles: (cle, signal) => suivre(() => Fournisseurs.lire(choix).modeles(cle, signal)), plusLeger, get patience() { return patience; }, pauser: attendre, get attente() { return debuts.length ? Date.now() - debuts[0].t : 0; }, objet, regler, message, erreur, enLigne, moteur, usage, remise,
