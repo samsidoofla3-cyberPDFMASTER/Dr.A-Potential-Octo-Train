@@ -27,7 +27,9 @@ const CLE_A = 'mst-affichage', affichage = v => { if (!CHOIX_AFFICHAGE) return '
 const tableau = document.querySelector('meta[name=mst-tableau]')?.content || '';
 /* Vidéo de présentation : elle n'est téléchargée qu'au toucher, et s'agrandit à la place de la miniature. */
 document.addEventListener('click', e => { const b = e.target.closest?.('[data-film]'); if (!b) return; const v = document.createElement('video'); Object.assign(v, {src: 'presentation.mp4', poster: 'presentation.jpg', controls: true, playsInline: true, muted: true, autoplay: true}); v.setAttribute('aria-label', 'Présentation de Dr.A Realm Mastery'); v.onerror = () => { const p = v.parentNode.querySelector('p'); if (p) p.textContent = 'La vidéo demande Internet. Réessayez plus tard.'; v.replaceWith(b); b.parentNode.classList.remove('lue'); }; b.parentNode.classList.add('lue'); b.replaceWith(v); v.focus(); });
-return {JAMBES, POULS, affichage, CHOIX_AFFICHAGE, outil, teinte, theme, lireTheme, sombre, takbir, ARCHE, ECG, sigle, marque, tableau};
+/* Cartes suivies par la révision espacée : celles de l'IA dès qu'il y en a, sinon toutes. */
+const cartesVues = s => { const l = (s?.ia || []).filter(o => Array.isArray(o.d?.cartes)), ids = new Set(l.flatMap(o => o.d.cartes.map(c => o.id + c.id)).filter(i => !(s.exclusC || []).includes(i))); return Object.entries(s?.srs || {}).filter(([k]) => !l.length || ids.has(k)).map(([, v]) => v); };
+return {cartesVues, JAMBES, POULS, affichage, CHOIX_AFFICHAGE, outil, teinte, theme, lireTheme, sombre, takbir, ARCHE, ECG, sigle, marque, tableau};
 })();
 
 /* MED STUDY TOOLS · planning.js : calcul des séances de révision, sans écran. Partagé par REVISION PLANNER, le tableau de bord et la synchronisation.
