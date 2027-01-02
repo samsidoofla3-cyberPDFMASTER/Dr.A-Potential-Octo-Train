@@ -186,11 +186,11 @@
   }
  },
  "studio-anatomie": {
-  "v": 1,
+  "v": 2,
   "fichiers": {
    "studio-anatomie.html": "a0d352f84a237f37a202457017f02ad75acfdff14d50a6ec4686617add8690a2",
-   "studio-anatomie.js": "f3507d690e87f0766431461dd9a1f53e6d4bae7d761caefc18d191cec3f97e74",
-   "studio-anatomie.css": "bf21c5d791ffd6ed7f7f7e15649604177bb88953a295bcceabc8e343773bcb2f",
+   "studio-anatomie.js": "4a4af42307bc9749ab68dcdec18fadb68f461b2fd009582b613cf303872fb326",
+   "studio-anatomie.css": "aae6f4417d6fafec8faccbac9915e5c3f0644059fcb1d130b29efac6a890ed00",
    "lib-3d.js": "3e28b1d5a0e4e295c2341b0ba9674189cc086616aebc9805bd0e213e0f89f5b3",
    "lib-firebase.js": "5b811118abb7afb0f8039dce1de33b859ebbcc55513a91c32d65785db5ddd3c0",
    "lib-video.js": "d7b249198db868298835f02d733d4290a9b2c1742779764bc2300bd194f29de7",
