@@ -226,7 +226,7 @@ function remise(id = choix) { const f = Fournisseurs.lire(id); if (!f?.remise) r
 
 const MESSAGES = {
   'hors-ligne': 'Pas de connexion. L\'IA attend, tout le reste fonctionne.', cle: 'La clé est refusée. Vérifiez qu\'elle est complète et active.', quota: 'Limite gratuite atteinte pour le moment. Réessayez plus tard ou choisissez un autre modèle.',
-  occupe: 'Le service est surchargé. Réessayez dans quelques minutes.', modele: 'Ce modèle n\'est plus disponible. Choisissez-en un autre dans les réglages.', refus: 'L\'IA a refusé de répondre à cette demande.',
+  occupe: 'Le service d\'IA est surchargé en ce moment. Votre connexion n\'est pas en cause. Réessayez dans quelques minutes.', modele: 'Ce modèle n\'est plus disponible. Choisissez-en un autre dans les réglages.', refus: 'L\'IA a refusé de répondre à cette demande.',
   coupe: 'La réponse était trop longue et a été coupée. Choisissez un sous-chapitre plus court.', format: 'La réponse reçue n\'a pas la forme attendue. Relancez la demande.', annule: 'Demande arrêtée.', reseau: 'Le service n\'a pas répondu. Vérifiez la connexion, puis réessayez.', image: 'Ce moteur ne lit pas les images.', partie: 'Cette partie du cours n\'existe plus. Créez un nouveau dossier.', accord: 'L\'accès à l\'IA n\'a pas été accordé.',
   lent: 'Le service n\'a pas répondu à temps. Réessayez plus tard, ou choisissez un modèle plus léger dans Paramètres, Moteur d\'IA.', fuite: 'Google a bloqué cette clé, car elle a été vue en public. Supprimez-la sur la page de Google, créez-en une autre et collez-la ici, sans la photographier.',
   mavoix: 'La copie de votre voix n\'a pas été acceptée : elle n\'existe pas avec cette clé, ou ce modèle ne la lit pas. Choisissez le modèle « Le plus naturel », ou refaites-la dans Paramètres, « Ma voix ».',
@@ -260,21 +260,29 @@ const plusLeger = () => { const f = Fournisseurs.lire(choix), b = f && bloc(f.id
 /* Relecture (relecture.js) : 'rapide', 'soignee' ou 'maximale', au choix de l'utilisateur pour chaque fournisseur. */
 const soin = () => (choix === 'hote' || Fournisseurs.lire(choix)) ? bloc().soin || Fournisseurs.lire(choix)?.soin || 'soignee' : 'rapide';
 const plusFort = () => { const f = Fournisseurs.lire(choix), b = f && bloc(f.id); return b && f.forts?.((b.noms || []).filter(n => !usage(f.id).vides[n]))[0] || ''; };
-/* Un envoi : limite fixée par l'utilisateur, un second essai si le service est surchargé, puis, si l'utilisateur l'a permis, un autre modèle gratuit
+/* Service surchargé : trois nouveaux essais, de plus en plus espacés, puis un autre modèle gratuit du même service, même sans le réglage du quota.
+   Un modèle payant n'est jamais remplacé ni choisi ainsi. « patience » dit à l'écran ce qui se passe. */
+const PAUSES = [2000, 6000, 14000]; let patience = '';
+const secours = (f, b, m, essayes) => f.gratuit?.(m) ? f.relais(m, b.noms || []).filter(n => !essayes.has(n) && !usage(f.id).vides[n])[0] : '';
+/* Un envoi : limite fixée par l'utilisateur, de nouveaux essais si le service est surchargé, puis, si l'utilisateur l'a permis, un autre modèle gratuit
    du même fournisseur quand le quota est atteint. Jamais un autre fournisseur : le texte n'irait plus chez le destinataire annoncé. */
 async function envoyer(f, d, signal) {
-  const b = bloc(f.id), k = RANGE, essayes = new Set(), relais = b.relais && !d.modele; let m = d.modele || b.modele, surcharge = 0; // d.modele : modèle demandé pour cet envoi seulement
+  const b = bloc(f.id), k = RANGE, essayes = new Set(), relais = b.relais && !d.modele; let m = d.modele || b.modele, surcharge = 0, coupures = 0, changes = 0; // d.modele : modèle demandé pour cet envoi seulement
   if (relais && usage(f.id).vides[m]) m = f.relais(m, b.noms || []).find(n => !usage(f.id).vides[n]) || m;
-  for (;;) {
+  try { for (;;) {
     if (b.limite && usage(f.id).n >= b.limite) throw erreur('limite'); essayes.add(m); noter(f.id, u => { u.n++; }, k);
     try { const r = await suivre(() => f.envoyer(d, {cle: b.cle, modele: m, infos: b.infos?.[m]}, signal)); compter(f.id, m, r, k); return r; }
     catch (e) {
       Object.assign(e, {fournisseur: f.id, modele: m}); compter(f.id, m, e.usage, k); if (signal?.aborted) throw e;
-      if (e.code === 'occupe' && !surcharge++) { await attendre(2000, signal); continue; }
+      if (e.code === 'reseau' && enLigne() && !coupures++) { patience = 'La réponse n\'est pas arrivée. Nouvel essai…'; await attendre(3000, signal); continue; }
+      if (e.code === 'occupe') {
+        if (!changes && surcharge < PAUSES.length) { patience = `Service surchargé. Nouvel essai dans ${PAUSES[surcharge] / 1000} secondes.`; await attendre(PAUSES[surcharge++], signal); patience = ''; continue; }
+        const n = !d.modele && changes < 2 && secours(f, b, m, essayes); if (!n) throw e; patience = `${m} est surchargé. Essai avec ${n}, gratuit lui aussi.`; changes++; m = n; continue;
+      }
       if (e.code !== 'quota') throw e; if (e.jour || e.nul) noter(f.id, u => { u.vides[m] = 1; }, k);
       const s = relais && f.relais(m, b.noms || []).find(n => !essayes.has(n) && !usage(f.id).vides[n]); if (!s) throw e; m = s;
     }
-  }
+  } } finally { patience = ''; }
 }
 /* Voix : le fournisseur choisi s'il sait parler, sinon le premier qui sait. Un second essai si le service est surchargé ; un modèle au quota atteint n'est jamais remplacé en silence. */
 const parleur = () => [Fournisseurs.lire(choix), ...Fournisseurs.liste()].find(f => f?.parler);
@@ -309,7 +317,7 @@ async function demander(d, signal, brut) { // brut : rend le texte tel quel
   const {texte} = await m.envoyer(d, signal); return brut ? texte : objet(texte);
 }
 const etat = id => { const f = Fournisseurs.lire(id), b = bloc(id); return {id, nom: f.nom, pret: !!(b.cle && b.modele), verrou: b.coffre === 'phrase' && !b.cle, modele: b.modele}; };
-return {compte, oublier, enregistrerCle, effacerCle, deverrouiller, demander, parler, copierVoix: surVoix('copierVoix'), mesVoix: surVoix('mesVoix'), oterVoix: surVoix('oterVoix'), tester, modeles: (cle, signal) => suivre(() => Fournisseurs.lire(choix).modeles(cle, signal)), plusLeger, get attente() { return debuts.length ? Date.now() - debuts[0].t : 0; }, objet, regler, message, erreur, enLigne, moteur, usage, remise,
+return {compte, oublier, enregistrerCle, effacerCle, deverrouiller, demander, parler, copierVoix: surVoix('copierVoix'), mesVoix: surVoix('mesVoix'), oterVoix: surVoix('oterVoix'), tester, modeles: (cle, signal) => suivre(() => Fournisseurs.lire(choix).modeles(cle, signal)), plusLeger, get patience() { return patience; }, pauser: attendre, get attente() { return debuts.length ? Date.now() - debuts[0].t : 0; }, objet, regler, message, erreur, enLigne, moteur, usage, remise,
   /* vrai tant que l'utilisateur n'a rien réglé : les outils proposent alors le copier-coller */
   get libre() { return choix === 'aucun' || !!Fournisseurs.lire(choix) && !bloc().cle && !bloc().coffre; }, get verrouille() { return !!Fournisseurs.lire(choix) && bloc().coffre === 'phrase' && !bloc().cle; },
   /* Ce que la voix naturelle propose, et si une clé est prête pour elle. */
